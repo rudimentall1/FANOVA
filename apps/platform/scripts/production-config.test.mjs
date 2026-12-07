@@ -4,7 +4,7 @@ import { validateProductionEnvironment } from "./production-config.mjs";
 
 const validEnvironment = () => ({
   NODE_ENV: "production",
-  DATABASE_URL: "postgres://fanova:strong-random-password@db:5432/fanova",
+  DATABASE_URL: "postgres://fanova:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef@db:5432/fanova",
   BETTER_AUTH_SECRET: "R7nW4q2J9vK6mP3xT8aC5dF1hL0sB7uQ4zY6eG2i",
   BETTER_AUTH_URL: "https://fanova.app",
   FANOVA_SIWE_DOMAIN: "fanova.app",
@@ -24,6 +24,31 @@ test("rejects a short or placeholder Better Auth secret", () => {
   const env = validEnvironment();
   env.BETTER_AUTH_SECRET = "replace-with-a-secret-long-enough-to-pass";
   assert.ok(validateProductionEnvironment(env).some((error) => error.includes("placeholder")));
+});
+
+
+test("rejects a short URL-decoded PostgreSQL password outside CI", () => {
+  const env = validEnvironment();
+  env.DATABASE_URL = `postgres://fanova:${encodeURIComponent("short@pass")}@db:5432/fanova`;
+  assert.ok(validateProductionEnvironment(env).some((error) =>
+    error.includes("DATABASE_URL password")
+  ));
+});
+
+test("rejects a long placeholder PostgreSQL password outside CI", () => {
+  const env = validEnvironment();
+  env.DATABASE_URL = "postgres://fanova:replace-with-a-long-production-password@db:5432/fanova";
+  assert.ok(validateProductionEnvironment(env).some((error) =>
+    error.includes("DATABASE_URL password")
+  ));
+});
+
+test("rejects a valid-format contract address that is not the deployed FANOVA contract", () => {
+  const env = validEnvironment();
+  env.FANOVA_PROVENANCE_CONTRACT = "0x1111111111111111111111111111111111111111";
+  assert.ok(validateProductionEnvironment(env).some((error) =>
+    error.includes("deployed FANOVA Soneium contract")
+  ));
 });
 
 test("rejects a loopback database outside CI", () => {
