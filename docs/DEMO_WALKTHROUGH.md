@@ -1,107 +1,94 @@
-# FANOVA demo walkthrough — Sony preparation
+# FANOVA demo walkthrough — current multi-user platform
 
-**Purpose:** prepare a truthful, reproducible product demonstration. This is a recording plan, not evidence that a public demo has already been recorded.
+**Purpose:** prepare a truthful, reproducible recording of the current `apps/platform` product. This is a recording plan, not evidence that a public demo has already been recorded.
 
-## Demo rule
+## Source content
 
-Show the current multi-user application as LOCAL unless it is actually running at a deployed public URL. Show historical Soneium transactions as separate historical MAINNET evidence. Never combine synthetic CI fixtures and historical Mainnet transactions into one implied live user journey.
+Use the original fictional story, permission rules, and fan continuation in [DEMO_SCENARIO.md](./DEMO_SCENARIO.md). It was written for this demonstration and is not a real creator's work, a real permission statement, or pilot evidence.
 
-Use only original or explicitly permissioned content. Do not use third-party anime, game, film, manga, music, or character IP without permission.
+## Demo environment
 
-## Suggested demo content
-
-Use an original fictional setting, for example:
-
-- Work title: The Lantern Keeper
-- Synopsis: a short original story about a coastal town whose lighthouse keeper maintains a lantern that guides lost ships home.
-- Permissions: allow fan art and translations; disallow commercial use and adaptations unless separately approved.
-- Contribution: a short original translation sample or an original fan-art description.
-- Creator decision: approve the contribution with a brief explanation.
-
-This content is only a suggested recording fixture. It must be entered into the app and checked before recording; do not imply it is already stored or seeded.
+- Use a disposable local PostgreSQL database and the current `apps/platform` application.
+- Create separate local admin, creator, and contributor accounts. Use the documented administrator bootstrap and creator-request review; do not simulate roles in browser state.
+- Use separate browser profiles for creator and contributor.
+- Do not use the historical `apps/web` localStorage prototype as evidence of authenticated accounts.
+- Do not connect a wallet or submit a Mainnet transaction for the fictional scenario.
 
 ## Four-to-five-minute walkthrough
 
 ### 1. Product and permissions — LOCAL
 
 Show:
-- Public Discover page and work detail page.
-- Creator profile and the work's current participation permissions.
-- Explain that permissions are creator-declared product rules, not a legal license generator or legal ownership check.
+- Public Discover page and the published work page.
+- Creator identity/profile, source story, and version number.
+- All permitted-use settings and additional terms.
 
-Suggested narration:
-“FANOVA puts the creator's participation rules next to the work, before a fan submits anything. The rules are versioned so a contribution can be tied to the exact source and permission version it acknowledged.”
+Narration:
+“FANOVA puts creator-defined participation rules next to the work before a fan submits anything. The submission is tied to the exact source and permission version the contributor acknowledged. These are product rules, not a legal licence or an ownership check.”
 
 ### 2. Contributor journey — LOCAL
 
 Show:
 - A separate contributor account.
-- The contributor reading the rules and acknowledging the current permission version.
-- Submission of the original translation or fan-art contribution.
-- Contributor dashboard showing the submission status.
+- The contributor opening the published story and reading the rules.
+- The adaptation form, permission acknowledgement, and submission.
+- Contributor dashboard showing the pending status.
 
-Suggested narration:
-“A contribution is attached to a specific work version and permission version. That gives the creator and contributor a shared record of what was submitted and under which rules.”
+Narration:
+“A contribution is stored against a specific source version and permission hash. The contributor can track its status without being granted access to the creator's workspace.”
 
 ### 3. Creator review — LOCAL
 
 Show:
-- Creator Studio review queue.
-- Source version and permission version shown with the pending submission.
-- Creator approval or rejection with optional feedback.
+- Creator Studio submission queue.
+- Source and permission context beside the submitted contribution.
+- Creator approval with the public-visibility checkbox explicitly selected.
 - Contributor dashboard after the decision.
 
-Suggested narration:
-“The creator retains the decision. FANOVA records the outcome and keeps historical submissions rather than silently rewriting the past.”
+Narration:
+“The creator retains the decision. Public visibility is a separate choice; approval does not automatically expose a contribution.”
 
-### 4. Public proof detail — LOCAL
+### 4. Public result and failure path — LOCAL
 
 Show:
-- Public proof detail route for the relevant record.
-- Expected event, chain ID, recorded contract address, proof status, and public hashes.
-- If the record has no real verified transaction, keep the LOCAL/PENDING label visible. Do not force a MAINNET label.
+- The public work page with the approved public contribution.
+- The reader account attempting to open `/studio/works/new` and being redirected away from Creator Studio.
+- If available, show the contribution's public provenance status as LOCAL/PENDING; do not imply a Mainnet anchor exists.
 
-Suggested narration:
-“The proof page explains what was recorded and what the evidence verifies. A hash or wallet address is not proof of legal ownership, copyright clearance, or enforceable consent.”
+Narration:
+“The account role and ownership boundary is enforced by the server. This local approval is not an onchain creator decision.”
 
-### 5. Historical Soneium evidence — MAINNET, separate from the local product walkthrough
+### 5. Historical Soneium evidence — MAINNET, separate
 
-If showing the existing transaction sequence, label it as a historical Mainnet smoke test from 2026-10-30, not as the transaction generated by the local demo content.
+If showing the existing transaction sequence, label it as a historical Mainnet smoke test from 2026-10-30, not as the transaction generated by this local demo.
 
 - Network: Soneium Mainnet, chain ID 1868.
-- Contract: 0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880.
+- Contract: `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`.
 - Story registration: https://soneium.blockscout.com/tx/0xeabf1bbeffee5405c4e8b81586dde14f9bea2154fa798d5d76ce5ab8f2f07f55
 - Contribution registration: https://soneium.blockscout.com/tx/0x46d61b5e9cb33bb961ee12623760d59e4f237b0b33389be51fa8bd1b84a1d4df
 - Creator decision: https://soneium.blockscout.com/tx/0xf3b026b983f5e7c07a67ed71ff150d6262364cbc3d83cf2be29a2b80c1a1ab98
 
-The original Mainnet smoke test used placeholder content “Story title”. State that plainly. Do not describe it as a real fan pilot or meaningful content-diversity test. Do not submit a new Mainnet transaction for the demo without explicit user approval.
-
-## Meaningful failure path
-
-If the local environment is stable, show a separate account attempting an action it does not own, or show a pending/private contribution proof URL returning 404. Explain that private records are not publicly readable simply because someone knows an anchor ID.
-
-If the live demo environment is not stable, use the passing multi-account Chromium E2E as test evidence and label it CI—not as a live user action.
+The historical Mainnet smoke test used placeholder content “Story title”. Do not describe it as a real fan pilot or as evidence for the fictional scenario. Do not send new Mainnet transactions without explicit approval.
 
 ## Recording checklist
 
-- [ ] Use original or explicitly permissioned story and contribution material.
-- [ ] Create separate creator and contributor accounts in the demo environment.
-- [ ] Confirm the work and contribution are visible only according to their privacy settings.
-- [ ] Show the exact permission version before submission.
-- [ ] Show creator approval/rejection and contributor status.
-- [ ] Show the proof page with the correct LOCAL/PENDING/MAINNET status.
-- [ ] If showing the historical Mainnet transactions, explicitly label them as the separate 2026-10-30 placeholder-content smoke test.
-- [ ] Show one meaningful failure path.
-- [ ] Do not show credentials, private user data, unpublished partner discussions, or confidential/proprietary information.
-- [ ] Capture the recording date, commit SHA, environment, and any test IDs used.
-- [ ] Review the final recording for accidental secrets, private data, unlicensed IP, or overstated claims.
+- [ ] Use only the original fictional content in `DEMO_SCENARIO.md` or content with documented permission.
+- [ ] Use separate local admin, creator, contributor, and optional reader accounts.
+- [ ] Show the exact permission rules before contributor acknowledgement.
+- [ ] Show the creator's explicit public-visibility decision.
+- [ ] Show the contributor status and public work result.
+- [ ] Show one meaningful role-boundary failure.
+- [ ] Keep all local records labelled LOCAL.
+- [ ] Keep historical Mainnet transactions separate and label the placeholder content accurately.
+- [ ] Capture the recording date, commit SHA, environment, and test account labels.
+- [ ] Review the final recording for secrets, private data, unlicensed IP, or overstated claims.
 
 ## Claims not to make
 
 - “FANOVA proves copyright ownership.”
 - “The product is production-live” before a deployed clean-browser journey is verified.
-- “The Mainnet transaction shown came from the current local demo” unless that is exactly true and independently inspectable.
+- “The Mainnet transaction shown came from the current local demo.”
 - “Sony partnered with or endorsed FANOVA.”
 - “The project has users, revenue, retention, or pilot traction” without recorded evidence.
-- “Independently audited” or “independently verified” based only on the project's own CI or verifier.
-
+- “Independently audited” or “independently verified” based only on project CI or the project's own verifier.
+- “This fictional scenario is a creator pilot, legal licence, or evidence of market demand.”
