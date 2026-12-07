@@ -1,10 +1,10 @@
-# FANOVA working checkpoint — 2026-11-26
+# FANOVA working checkpoint — 2026-12-07
 
-This is the current handoff snapshot after PR #56. It supersedes earlier status summaries below; retain them as historical evidence. It supersedes older status summaries in [the 2026-11-13 checkpoint](WORK_CHECKPOINT_2026-11-13.md), which remains in the repository as historical implementation notes.
+This is the current handoff snapshot as of 2026-12-07. The filename is retained for compatibility with existing links. Historical PR #50–#56 implementation notes remain below; this opening section and the current execution order supersede their earlier next-step statements. See [the 2026-11-13 checkpoint](WORK_CHECKPOINT_2026-11-13.md) for older implementation history.
 
 ## Repository state
 
-- Latest verified main at this checkpoint: `12f84df96fbde8b569d7815575253ca88d16b0f0` (2026-11-23 merge; re-check branch head before future work).
+- Latest verified `main`: `12f84df96fbde8b569d7815575253ca88d16b0f0`; post-merge Main CI #558 passed. PR #57 remains open and has not been merged.
 
 - Repository: [rudimentall1/FANOVA](https://github.com/rudimentall1/FANOVA)
 - Main merges since PR #50 include PR [#52 — application-process restart persistence](https://github.com/rudimentall1/FANOVA/pull/52), PR [#53 — updated working checkpoint](https://github.com/rudimentall1/FANOVA/pull/53), PR [#54 — PostgreSQL container restart persistence](https://github.com/rudimentall1/FANOVA/pull/54), PR [#55 — checkpoint update](https://github.com/rudimentall1/FANOVA/pull/55), and PR [#56 — PostgreSQL backup/restore persistence](https://github.com/rudimentall1/FANOVA/pull/56).
@@ -21,6 +21,24 @@ This is the current handoff snapshot after PR #56. It supersedes earlier status 
 - Post-merge main CI [#554](https://github.com/rudimentall1/FANOVA/actions/runs/45133239425) passed against PR #54 merge `7be8a194d9e162a500d5bde895c86644cba390c2`.
 - PR #55 docs CI [#555](https://github.com/rudimentall1/FANOVA/actions/runs/45133484963) passed on exact PR head `3c50d91f0f1cfdadf5f156140d32adc39c492bc4`; post-merge Main CI [#556](https://github.com/rudimentall1/FANOVA/actions/runs/45133868600) passed against `c56208d25ea5c19fb86f30276d2d88447910caab`.
 - PR #56 full workflow [PR CI #557](https://github.com/rudimentall1/FANOVA/actions/runs/45134548257) passed on exact PR head `ac3198491ccc4ff5c8cde40f58ee803b6785f8e0`; post-merge Soneium read-only check [#61](https://github.com/rudimentall1/FANOVA/actions/runs/45133868355) passed against `c56208d25ea5c19fb86f30276d2d88447910caab`. Post-merge Main CI [#558](https://github.com/rudimentall1/FANOVA/actions/runs/45135025070) is green on current main `12f84df96fbde8b569d7815575253ca88d16b0f0`.
+
+## Current audit — 2026-12-07
+
+- **PR #57** ([documentation lifecycle rules and status reconciliation](https://github.com/rudimentall1/FANOVA/pull/57)) is still OPEN. Its scope now includes the mandatory documentation lifecycle rules in `AGENTS.md`, corrections to stale/conflicting product status in README and the product specification, PR #56 backup/restore evidence, and a browser-test dependency security fix.
+- PR #57 CI #559 and #560 passed on earlier heads. Latest PR CI [#561](https://github.com/rudimentall1/FANOVA/actions/runs/47762616757) failed at the browser-test dependency audit, not at app tests/build: `apps/web` resolved `ethers@6.17.0` → `ws@8.21.0`; npm audit reported a HIGH memory-exhaustion DoS advisory (GHSA-37g9-w4hg-h9qr / CVE-2026-140009). The advisory's fixed 8.x line starts at `ws@8.23.0`.
+- Remediation added on the PR #57 branch: an `apps/web/package.json` override to `ws@8.23.1`, plus matching lockfile resolution and registry integrity. This is a browser/ABI test dependency only; it does not change the production platform dependency graph or application runtime. **Status: awaiting fresh CI confirmation; do not mark the advisory resolved yet.**
+- The previous P2 documentation-review finding about the PR #56 CI URL was corrected: PR acceptance is CI #557, while post-merge Main CI is #558. The follow-up automated review could not run because the Codex review usage limit was reached; this is unavailable review capacity, not a clean review result.
+- CI #561's failure is isolated to the security audit gate. Its log shows two HIGH findings counted through the same `ws` advisory path; no failing application test or production deployment is indicated.
+- No server, production database, email provider, paid resource, DNS record, or Mainnet state was created or changed in this audit.
+
+## Current acceptance status — 2026-12-07
+
+- **LOCAL:** multi-user platform journeys, PostgreSQL/app restart persistence, and logical backup/restore pass isolated CI on previously accepted main.
+- **MAINNET:** existing contract and one user-approved workflow bundle remain the recorded evidence; this does not verify production-persisted platform anchors.
+- **P1.5 OPEN:** production hosting/persistence, live email delivery, deployed clean-browser journey, and outsider review remain outstanding.
+- **P1.6 OPEN:** production read-only anchor verification and independent security audit remain outstanding.
+- **P3 NOT STARTED:** permissioned original-IP creator/fan pilot and real feedback remain outstanding.
+- **P4 INCOMPLETE:** founder-specific application answers, final demo recording, and outsider review remain outstanding. The former internal target of 2026-12-15 is now close; official public intake was previously described as through end of December, but the exact final date/time was not published in the checked materials. Do not treat 15 December as an official deadline.
 
 ## Shipped platform capabilities
 
@@ -174,12 +192,12 @@ Internal target for the Sony application/demo is December 15, 2026. Do not prese
 
 ## Next execution order
 
-1. PR #54's exact-head CI #553 passed both app-process and PostgreSQL-container restart checks. Main CI #554 is pending against the PR #54 merge; verify its final conclusion. Soneium read-only #60 passed on the prior commit; PR #54 only changes CI tests.
-2. Add disposable-CI backup/restore, data-volume loss recovery and migration rollback tests. The current database test restarts the same container; it does not test restoring after data loss or failover to a replica.
-3. Prepare a provider-portable production container/deployment path and documented migration/release procedure without provisioning infrastructure.
-4. Compare hosting/database options, regions, backup/restore, privacy, runtime compatibility for Next.js `after()`, and total operating cost.
-5. Only after the user approves a provider and the required secrets/domain exist: deploy, perform real email tests, and verify persisted anchors read-only.
-6. Schedule independent security review and complete the original-IP pilot and Sony application/demo evidence.
+1. Finish PR #57: run CI after the `ws@8.23.1` override, inspect the installed dependency tree/audit output, and manually review the complete diff. Merge only after CI passes and the known review issue is closed or explicitly documented as unavailable.
+2. Add a provider-portable production container/deployment path and release/migration instructions without provisioning infrastructure or choosing a paid provider.
+3. Prepare the Sony submission/demo evidence from already verified product behavior: map the questionnaire, prepare a truthful script, and record only the workflows that can be demonstrated. Keep the P3 creator pilot as an explicit limitation if no participant is available.
+4. Compare hosting/database options, regions, backup/restore, privacy, runtime compatibility for Next.js `after()`, and total operating cost. Do not create paid resources, DNS records, production DBs, or provider accounts without explicit user approval.
+5. After a provider and required secrets/domain are approved: deploy, verify live email, run the clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
+6. Arrange independent security review and finish the creator pilot/application package.
 
 ## Key links
 
