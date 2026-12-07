@@ -95,3 +95,11 @@ This is an implementation stack decision, not evidence that authentication, pers
 - A fresh Next.js process configured against the restored database serves the published Story and approved public contribution through the public works API/page.
 - PR acceptance [CI #557](https://github.com/rudimentall1/FANOVA/actions/runs/45134548257) and post-merge Main CI [#558](https://github.com/rudimentall1/FANOVA/actions/runs/45135025070) passed.
 - This is LOCAL CI evidence. It does not validate production backup policy, encryption/key custody, retention, point-in-time recovery, volume/host loss, failover, RPO/RTO, production persistence or Mainnet data.
+
+
+## Browser-test WebSocket dependency security update — 2026-12-07
+
+- The December 7 PR workflow failed its browser-test dependency audit because the pinned `ethers@6.17.0` lockfile resolved transitive `ws@8.21.0`, which is affected by GitHub-reviewed advisory GHSA-37g9-w4hg-h9qr / CVE-2026-140009.
+- The browser-test package now declares an npm override to `ws@8.23.1`; its lockfile resolves both the `ethers` dependency edge and installed `node_modules/ws` package to `8.23.1` with the registry tarball integrity recorded.
+- The override is limited to `apps/web` (the browser/ABI test package); it does not change the production platform dependency graph or application runtime.
+- Acceptance remains pending until CI confirms `npm ci`, `npm audit` (no high/critical findings), existing ABI/browser tests, and the full platform workflow. A lockfile edit alone is not proof of a fixed installed tree.
