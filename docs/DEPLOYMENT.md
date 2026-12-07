@@ -8,7 +8,7 @@ This guide describes the portable Docker path for `apps/platform`. It does not p
 
 - `Dockerfile` has three useful targets:
   - `runner`: Next.js standalone server, production-traced dependencies only, non-root runtime user, and an HTTP readiness healthcheck.
-  - `migrate`: one-shot Drizzle migration runner with the CLI installed. It is separate from the runtime image.
+  - `migrate`: one-shot Drizzle migration runner with the CLI installed, executed as the base image's non-root `node` user. It is separate from the runtime image.
   - `builder` / `deps`: internal build stages.
 - `docker-compose.production.yml` defines PostgreSQL, a one-shot migration service (profile `migrate`), and the application.
 - PostgreSQL is not published to the host. A named volume persists its data.
