@@ -56,6 +56,7 @@ Dates are relative to kickoff. Status changes only after evidence is checked.
 - [ ] Add explicit UI/export tests showing that demo display names are simulated and wallet addresses are the source of truth for onchain attribution.
 
 ## P3 - Pilot and differentiation (Days 20–24)
+- [x] Prepare an original fictional local demo scenario with permission settings and a repeatable current-platform workflow in `docs/DEMO_SCENARIO.md`. This is demonstration material only; it is not a creator permission or pilot result.
 - [ ] Obtain permission for original pilot story/materials.
 - [ ] Run a small creator/fan test.
 - [ ] Record real observations and feedback; never invent metrics.
@@ -63,6 +64,7 @@ Dates are relative to kickoff. Status changes only after evidence is checked.
 **Exit gate:** honest pilot result, including negative or inconclusive findings.
 
 ## P4 - Application and demo (Days 25–30)
+- [x] Draft a truthful multi-user product walkthrough and separate historical Mainnet evidence from local product records in `docs/DEMO_WALKTHROUGH.md` and `docs/DEMO_AND_EVIDENCE.md`.
 - [x] Draft a public-safe Sony application preparation brief with official program criteria, evidence labels, business/token hypotheses, and founder-input placeholders in [SONY_APPLICATION_BRIEF.md](SONY_APPLICATION_BRIEF.md).
 - [x] Draft a truthful product walkthrough that separates LOCAL journeys from historical MAINNET placeholder-content evidence in [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md).
 - [ ] Prepare answers mapped to every application question.
