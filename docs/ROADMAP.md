@@ -63,6 +63,8 @@ Dates are relative to kickoff. Status changes only after evidence is checked.
 **Exit gate:** honest pilot result, including negative or inconclusive findings.
 
 ## P4 - Application and demo (Days 25–30)
+- [x] Draft a public-safe Sony application preparation brief with official program criteria, evidence labels, business/token hypotheses, and founder-input placeholders in [SONY_APPLICATION_BRIEF.md](SONY_APPLICATION_BRIEF.md).
+- [x] Draft a truthful product walkthrough that separates LOCAL journeys from historical MAINNET placeholder-content evidence in [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md).
 - [ ] Prepare answers mapped to every application question.
 - [ ] Record a concise demo showing success and meaningful failure.
 - [ ] Verify addresses, links, tests, and status claims.
