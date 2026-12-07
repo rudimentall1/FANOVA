@@ -3,7 +3,7 @@
 **Positioning:** Creator-Controlled Collaborative IP Product  
 **Ecosystem:** Soneium  
 **Target:** Sony Onchain Entertainment Incubation Program  
-**Status date:** 2026-10-30
+**Status date:** 2026-12-07
 
 ## Product
 
@@ -28,11 +28,11 @@ This is a product hypothesis, not validated market demand. No Sony relationship,
 | Creator / authorized IP participant | Publishes source story and rules; makes the final decision | Creator address is recorded in the contract; legal ownership is not verified |
 | Contributor | Submits work linked to a source version and acknowledges displayed rules | Contributor address and contribution hash are recorded onchain |
 | Reader / evaluator | Inspects the story workflow and proof | Can inspect the browser demo, exported evidence, and Soneium transactions |
-| FANOVA | Presents the workflow and evidence | Local browser prototype plus minimal Soneium provenance contract |
+| FANOVA | Presents the creator/contributor workflow and evidence | Current `apps/platform` multi-user product is implemented LOCAL and covered by isolated CI; `apps/web` remains a separate legacy browser prototype; one historical Soneium Mainnet smoke test is recorded |
 
 Display names in the local demo are simulated labels. They are not authenticated identities or cryptographically bound wallet profiles. Contract-recorded addresses are the authoritative identities for onchain actions.
 
-## Current implemented vertical slice
+## Historical Mainnet provenance vertical slice
 
 1. Story version registration.
 2. Contribution registration bound to a story and permission version.
@@ -44,11 +44,23 @@ One user-approved Mainnet sequence completed on 2026-10-30. The original verifie
 
 The smoke test used placeholder content. It demonstrates the technical path, not a creator pilot, user traction, or product-market fit.
 
+## Current multi-user platform (LOCAL)
+
+The current primary web product is `apps/platform`, not the original `apps/web` localStorage prototype. It implements:
+
+- Better Auth registration, email verification, password recovery, sessions, and server-side roles.
+- PostgreSQL/Drizzle persistence for accounts, profiles, works, versioned permissions, contributions, creator decisions, wallet links, and provenance intents.
+- Public Discover, published work pages, creator profiles, contribution pages, and privacy-gated per-record proof details.
+- Creator Studio, administrator-reviewed creator access, contributor dashboards, permission acknowledgement, creator approval/rejection, and explicit public visibility.
+- Wallet linking/unlinking and user-initiated Soneium provenance flows; the server verifies rather than custodying keys or broadcasting for users.
+- Provider-neutral Docker runtime and migration images, plus strict production configuration preflight.
+
+**Evidence boundary:** these are LOCAL implementation capabilities covered by isolated PostgreSQL + Chromium CI, including app restart, PostgreSQL restart, and logical backup/restore. Docker packaging and startup preflight pass CI. No public production URL, production host/database, verified sender domain, live email delivery, external object storage, production-persisted anchor verification, or independent security audit is established. The local demo accounts and fictional content are not real users or pilot evidence.
 ## What is not implemented
 
 - Legal IP ownership or copyright-clearance verification.
 - Enforceable derivative-work licensing.
-- Production identity management or server-backed multi-user persistence.
+- Production deployment and operational acceptance of the multi-user platform (live hosting, production database, verified email delivery, durable external media storage, production backup policy, and clean-browser verification).
 - Creative campaigns or a public creator marketplace.
 - Revenue collection, escrow, royalty calculation, or USDC distribution.
 - FANOVA token issuance.
