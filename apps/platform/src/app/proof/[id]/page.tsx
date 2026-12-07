@@ -179,6 +179,9 @@ export default async function PublicProvenanceProofPage({
         <p className="field-note">
           Expected event: <code>{context.expectedEvent}</code> · Soneium chain ID 1868
         </p>
+        <p className="field-note">
+          Recorded contract: <code>{publicAnchor.contractAddress}</code>
+        </p>
         <section className="proof-reference">
           <p className="eyebrow">COMMITTED HASHES</p>
           {Object.entries(context.expectedHashes).map(([name, value]) => (
