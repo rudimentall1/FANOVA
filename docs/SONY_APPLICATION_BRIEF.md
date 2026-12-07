@@ -21,9 +21,9 @@ FANOVA's fit:
 - **Entertainment and community:** creator-led works, fan contributions, creator review, and community participation.
 - **Soneium:** the provenance contract is deployed on Soneium Mainnet (chain ID 1868); the product uses Soneium as a provenance layer rather than adding a token merely to use blockchain.
 - **User-first workflow:** users interact with creator workspaces, public discovery, contributor dashboards, permission acknowledgement, and public proof pages. The blockchain transaction is an explicit user-approved step.
-- **Execution evidence:** a multi-user platform exists locally, the core journeys pass isolated CI, and the container packaging has a reproducible CI build and runtime smoke test.
+- **Execution evidence:** a multi-user platform exists locally, the core journeys and public proof pages pass isolated CI, Docker runtime/migration packaging has a reproducible CI build and smoke test, and strict production startup configuration preflight passes CI.
 
-The program accepts idea-stage applicants if they have a clear user-experience vision and execution plan. A live product and existing user base are advantageous, not a stated prerequisite. FANOVA should therefore be presented as a working local prototype with Mainnet provenance evidence—not as a production service or a project with established traction.
+The program accepts idea-stage applicants if they have a clear user-experience vision and execution plan. A live product and existing user base are advantageous, not a stated prerequisite. FANOVA should therefore be presented as an early-stage product implementation: the current multi-user platform is implemented locally and covered by isolated CI, with separate historical Mainnet provenance evidence—not as a production service or a project with established traction.
 
 ## 3. Problem
 
@@ -64,13 +64,13 @@ The application keeps full creative content offchain. The contract stores the mi
 - Isolated multi-account Chromium E2E covers public Story proof, private/pending contribution denial, approved contribution proof, creator-decision proof, and historical Story-version proof.
 - PostgreSQL application restart, container restart, and logical backup/restore are exercised in isolated CI.
 - Provider-neutral Docker runtime and migration images build; the migration image runs as non-root; the standalone app boots against disposable PostgreSQL and passes its health endpoint in CI.
-- Latest application-code main after PR #59: 8b575ca7be0f256a4ecad5e9ea9f01c331df8b80. PR #59 full CI #597 and post-merge Main CI #603 passed. PR #60 added these application-preparation documents in a docs-only merge (`5d69fdbf598469b0d61009b3bdd6d43bd7ba7fc5`); Main CI #605 passed on that documentation merge.
+- Latest main after PR #61: `c8048d07318eee5934290fc54bce063b50030f37`. Public proof-page PR #58 passed full CI #586 and post-merge Main CI #587; Docker packaging PR #59 passed full CI #597 and post-merge Main CI #603; strict startup preflight PR #61 passed full CI #611 and final docs-synchronized CI #612. Post-merge Main CI #613 and Soneium read-only check #65 passed on the PR #61 merge. These are isolated CI/read-only checks, not production deployment.
 
 ### NOT YET VERIFIED / NOT CLAIMED
 
-- No production deployment or production database.
+- No public demo URL, production deployment, or production database.
 - No live production email delivery or verified sender domain.
-- No external creator/fan pilot, validated user metrics, or paying customers recorded in the repository.
+- An original fictional local demo scenario is prepared in `docs/DEMO_SCENARIO.md`; it is not a real creator permission or pilot. No external creator/fan pilot, validated user metrics, or paying customers are recorded in the repository.
 - No independent third-party security audit.
 - No independent legal verification of IP ownership, copyright clearance, or enforceable consent.
 - No token has been issued.
@@ -128,7 +128,7 @@ Selection or participation does not guarantee investment.
 Do not invent these details. Complete them from confirmed facts:
 - Applicant name, legal entity (if any), country/jurisdiction, and eligibility confirmation.
 - Founder/team names, roles, relevant experience, and time commitment.
-- Public demo URL (currently none) and final demo recording.
+- Public demo URL (currently none) and final demo recording. A local-only multi-user scenario and walkthrough are prepared in `docs/DEMO_SCENARIO.md` and `docs/DEMO_WALKTHROUGH.md`; they are not a recorded public demo.
 - Any real creator/fan interviews, pilot partners, active users, works, contributions, retention, or revenue. If none, state that plainly.
 - Market/competitor research and a defensible initial target segment.
 - Confirmed pricing and go-to-market assumptions, or clearly label them as hypotheses.
