@@ -10,12 +10,13 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test scripts/production-config.test.mjs",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "auth:check": "auth check schema --config ./src/lib/auth.ts",
-    "auth:generate": "auth generate --output src/db/schema/auth.ts"
+    "auth:generate": "auth generate --output src/db/schema/auth.ts",
+    "preflight:production": "node scripts/production-preflight.mjs"
   },
   "dependencies": {
     "better-auth": "^1.4.0",
