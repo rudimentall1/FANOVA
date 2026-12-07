@@ -56,7 +56,7 @@ Show:
 - If available, show the contribution's public provenance status as LOCAL/PENDING; do not imply a Mainnet anchor exists.
 
 Narration:
-“The account role and ownership boundary is enforced by the server. This local approval is not an onchain creator decision.”
+“The creator-role gate is enforced by the server. Separate ownership checks prevent a creator from opening another creator's review queue; those boundaries are also covered by isolated authorization/E2E tests. This local approval is not an onchain creator decision.”
 
 ### 5. Historical Soneium evidence — MAINNET, separate
 
