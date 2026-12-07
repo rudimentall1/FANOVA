@@ -19,7 +19,6 @@ function bootstrapProvenance(mode, ...args) {
   const output = execFileSync("node", [provenanceBootstrap, mode, ...args], { cwd: platformDir, env: process.env, encoding: "utf8", stdio: "pipe" });
   return JSON.parse(output.trim().split(/\r?\n/).at(-1));
 }
-}
 
 function readLog() {
   try { return readFileSync(logPath, "utf8"); } catch { return ""; }
