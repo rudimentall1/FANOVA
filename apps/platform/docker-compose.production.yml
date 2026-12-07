@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fanova
+      POSTGRES_USER: fanova
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}
+    volumes:
+      - fanova_production_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fanova -d fanova"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    profiles: ["migrate"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrate
+    environment:
+      DATABASE_URL: postgres://fanova:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@db:5432/fanova
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgres://fanova:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}@db:5432/fanova
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env.production}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?Set BETTER_AUTH_URL to the public HTTPS origin}
+      FANOVA_SIWE_DOMAIN: ${FANOVA_SIWE_DOMAIN:?Set FANOVA_SIWE_DOMAIN}
+      FANOVA_SIWE_URI: ${FANOVA_SIWE_URI:?Set FANOVA_SIWE_URI}
+      FANOVA_PROVENANCE_CONTRACT: ${FANOVA_PROVENANCE_CONTRACT:-0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880}
+      FANOVA_EMAIL_PROVIDER: ${FANOVA_EMAIL_PROVIDER:?Set FANOVA_EMAIL_PROVIDER=resend}
+      RESEND_API_KEY: ${RESEND_API_KEY:?Set RESEND_API_KEY}
+      FANOVA_EMAIL_FROM: ${FANOVA_EMAIL_FROM:?Set FANOVA_EMAIL_FROM on a verified sender domain}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  fanova_production_pgdata:
