@@ -10,6 +10,13 @@
 - No new Mainnet write was performed for the multi-user platform or Docker packaging work. No independent third-party security audit has been completed.
 
 
+
+## Current multi-user demo fixture — LOCAL
+
+The repeatable original-content walkthrough for `apps/platform` is documented in [DEMO_SCENARIO.md](./DEMO_SCENARIO.md). It uses separate authenticated local admin, creator, and contributor accounts, administrator-reviewed creator access, versioned permission acknowledgement, creator approval, and explicit public visibility. The fixture is fictional and local-only; it is not a real creator permission, pilot, user traction, or Mainnet evidence. Do not connect a wallet or send transactions for this scenario.
+
+The legacy `apps/web` role-switch demo instructions are not the current multi-user product walkthrough. Use [DEMO_WALKTHROUGH.md](./DEMO_WALKTHROUGH.md) for recording steps.
+
 ## Soneium Mainnet workflow evidence (2026-10-30)
 
 **Capability status:** `MAINNET`. One user-approved Story registration, Contribution registration, and Creator decision sequence was executed on Soneium Mainnet. FANOVA's read-only evidence-bundle verifier returned **`VERIFIED`** for the exported JSON bundle.
