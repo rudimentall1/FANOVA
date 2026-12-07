@@ -64,11 +64,11 @@ The application keeps full creative content offchain. The contract stores the mi
 - Isolated multi-account Chromium E2E covers public Story proof, private/pending contribution denial, approved contribution proof, creator-decision proof, and historical Story-version proof.
 - PostgreSQL application restart, container restart, and logical backup/restore are exercised in isolated CI.
 - Provider-neutral Docker runtime and migration images build; the migration image runs as non-root; the standalone app boots against disposable PostgreSQL and passes its health endpoint in CI.
-- Latest main after PR #61: `c8048d07318eee5934290fc54bce063b50030f37`. Public proof-page PR #58 passed full CI #586 and post-merge Main CI #587; Docker packaging PR #59 passed full CI #597 and post-merge Main CI #603; strict startup preflight PR #61 passed full CI #611 and final docs-synchronized CI #612. Post-merge Main CI #613 and Soneium read-only check #65 passed on the PR #61 merge. These are isolated CI/read-only checks, not production deployment.
+- Latest main at this update: `c7ab78d5151e6b084c6ae59222d87d1b785e101a` (2026-12-07). Public proof-page PR #58, Docker packaging PR #59, strict startup preflight PR #61, and preflight hardening PR #64 are merged. Main CI #631 passed on the latest SHA; Main Soneium read-only CI #67 also passed. PR #64's final full workflow CI #626 passed on exact head `2fdb57183c8b92d1516dd40c42d0e4728514eb10`, including 14 Node preflight tests, 14 Vitest files, TypeScript, production build, dependency audit, strict preflight rejection, explicit CI fixture startup, multi-account browser E2E, app/PostgreSQL restart, and logical backup/restore. These are isolated CI/read-only checks, not production deployment. The new current-platform demo-scenario E2E is under review in PR #65; do not treat it as merged or passing until its latest check completes.
 
 ### NOT YET VERIFIED / NOT CLAIMED
 
-- No public demo URL, production deployment, or production database.
+- No public demo URL, production deployment, or production database. The production configuration preflight validates required settings and rejects unsafe placeholders, but it does not provision infrastructure or confirm live provider/email/database operation.
 - No live production email delivery or verified sender domain.
 - An original fictional local demo scenario is prepared in `docs/DEMO_SCENARIO.md`; it is not a real creator permission or pilot. No external creator/fan pilot, validated user metrics, or paying customers are recorded in the repository.
 - No independent third-party security audit.
