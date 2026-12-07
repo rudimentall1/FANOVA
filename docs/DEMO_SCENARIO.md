@@ -2,6 +2,8 @@
 
 **Status:** `LOCAL DEMO FIXTURE`. This is original fictional sample text written for a repeatable demonstration. It is not a real creator's work, a rights-holder permission, a creator partnership, pilot evidence, or proof of market demand.
 
+**Automated coverage:** PR #65 adds a browser E2E test for this exact fictional workflow in `apps/web/platform-e2e.test.js`. The test uses isolated GitHub Actions accounts/database and the local mail sink. It is not a real creator pilot, manual recording, or public demo.
+
 The story and contribution are self-contained. They do not use known entertainment characters, settings, brands, or third-party source text.
 
 ## Demo objective
