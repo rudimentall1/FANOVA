@@ -53,9 +53,9 @@ async function registerAndVerify(context, name, email, callbackURL = "/dashboard
   return page;
 }
 
-async function submitContribution(page, slug, title, text) {
+async function submitContribution(page, slug, title, text, type = "fan_art") {
   await page.goto(`${baseUrl}/works/${slug}/contribute`);
-  await page.getByLabel("Contribution type").selectOption("fan_art");
+  await page.getByLabel("Contribution type").selectOption(type);
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Your contribution").fill(text);
   await page.getByLabel("I have read and acknowledge the current permitted-use rules.").check();
