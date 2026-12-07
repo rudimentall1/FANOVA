@@ -122,7 +122,7 @@ async function seedStory() {
       failedAt
     ]
   );
-  process.stdout.write(JSON.stringify({ storyId, creatorSigner: signer }) + "\n");
+  process.stdout.write(JSON.stringify({ anchorId, storyId, creatorSigner: signer }) + "\n");
 }
 
 async function markContributionMainnet() {
