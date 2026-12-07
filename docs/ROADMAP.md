@@ -56,6 +56,7 @@ Dates are relative to kickoff. Status changes only after evidence is checked.
 - [ ] Add explicit UI/export tests showing that demo display names are simulated and wallet addresses are the source of truth for onchain attribution.
 
 ## P3 - Pilot and differentiation (Days 20–24)
+- [x] Prepare an original fictional local demo scenario with permission settings and a repeatable current-platform workflow in `docs/DEMO_SCENARIO.md`. This is demonstration material only; it is not a creator permission or pilot result.
 - [ ] Obtain permission for original pilot story/materials.
 - [ ] Run a small creator/fan test.
 - [ ] Record real observations and feedback; never invent metrics.
@@ -63,6 +64,7 @@ Dates are relative to kickoff. Status changes only after evidence is checked.
 **Exit gate:** honest pilot result, including negative or inconclusive findings.
 
 ## P4 - Application and demo (Days 25–30)
+- [x] Draft a truthful multi-user product walkthrough and separate historical Mainnet evidence from local product records in `docs/DEMO_WALKTHROUGH.md` and `docs/DEMO_AND_EVIDENCE.md`.
 - [x] Draft a public-safe Sony application preparation brief with official program criteria, evidence labels, business/token hypotheses, and founder-input placeholders in [SONY_APPLICATION_BRIEF.md](SONY_APPLICATION_BRIEF.md).
 - [x] Draft a truthful product walkthrough that separates LOCAL journeys from historical MAINNET placeholder-content evidence in [DEMO_WALKTHROUGH.md](DEMO_WALKTHROUGH.md).
 - [ ] Prepare answers mapped to every application question.
@@ -108,8 +110,8 @@ Minato may be used for optional pre-deployment testing if it materially reduces 
 - [x] Add permitted-use discovery filters for fan art, translations, adaptations, and commercial use, with page/API parity and E2E coverage proving works that disallow a permission do not match ([PR #47](https://github.com/rudimentall1/FANOVA/pull/47), merged 2026-11-23; CI run [#504](https://github.com/rudimentall1/FANOVA/actions/runs/45117076740) passed). Genre/category filters remain future scope.
 
 - [x] Add provider-neutral production container packaging: Next.js standalone runtime, separate migration target, secret-free Compose example, loopback-only app binding, and CI image/runtime smoke tests. Full workflow [PR CI #597](https://github.com/rudimentall1/FANOVA/actions/runs/47768135802) passed on exact current code head `914a6a953948b0702d9f32d4adfb90063296cb67`, including image builds, non-root migration-container smoke, standalone runtime health, platform E2E, restart persistence, and backup/restore. LOCAL CI only; no production host/provider is selected.
-- [x] Add strict production startup configuration preflight with unit tests and a GitHub-Actions-only fixture override ([PR #61](https://github.com/rudimentall1/FANOVA/pull/61), full CI #611 passed: 10 Node tests, strict placeholder rejection, explicit CI fixture startup, and full platform workflow). This validates configuration syntax only, not DNS, sender verification, email delivery, or database connectivity.
+- [x] Add strict production startup configuration preflight with unit tests and a GitHub-Actions-only fixture override ([PR #61](https://github.com/rudimentall1/FANOVA/pull/61), PR CI #611 and docs-synchronized CI #612 passed; post-merge Main CI #613 and Soneium read-only #65 passed. Full workflow included 10 Node tests, strict placeholder rejection, explicit CI fixture startup, and all platform checks). This validates configuration syntax only, not DNS, sender verification, email delivery, or database connectivity.
 **Exit gate: NOT MET.** The account/creator/contributor + wallet/provenance + public-profile integration slice passes isolated CI. Remaining P1.5 criteria are production hosting/persistence, verified production email delivery, a clean-browser journey against the deployed service, and outsider review. P1.6 separately requires read-only verification of real persisted Mainnet anchors and independent security review. Do not record the final Sony demo yet.
 
-**Demo policy:** no final video while the product is still a localStorage prototype or uses simulated user identities. Interim screen recordings may be used privately for debugging, but must not be presented as the final Sony product demo.
+**Demo policy:** the legacy `apps/web` localStorage prototype and simulated Creator/Fan labels are not evidence of authenticated users. The current `apps/platform` uses real local accounts and server-side roles, but remains undeployed. Do not record or present a final Sony product demo until P1.5 acceptance is met, the current multi-user journey is shown against the deployed service, and all local/Mainnet evidence is labelled accurately. Interim recordings may be used privately for debugging only.
 

@@ -53,6 +53,7 @@ Before implementation tasks, read [`AGENTS.md`](./AGENTS.md) and [`docs/PROJECT_
 - [Provider-neutral Docker deployment guide](./docs/DEPLOYMENT.md)
 - [Sony application preparation brief](./docs/SONY_APPLICATION_BRIEF.md)
 - [Sony demo walkthrough](./docs/DEMO_WALKTHROUGH.md)
+- [Original multi-user demo scenario](./docs/DEMO_SCENARIO.md)
 - [Roadmap and current gates](./docs/ROADMAP.md)
 - [Sony application evidence map](./docs/APPLICATION_EVIDENCE_MAP.md)
 - [Competitive landscape](./docs/COMPETITIVE_LANDSCAPE.md)

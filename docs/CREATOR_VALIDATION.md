@@ -3,6 +3,11 @@
 **Status:** not started; no creator interviews or pilot commitments are claimed.  
 **Purpose:** validate whether FANOVA solves a costly, recurring creator problem before investing in tokenomics or broader infrastructure.
 
+
+## Fictional demo content is not pilot evidence
+
+The original fictional sample story and contribution in [DEMO_SCENARIO.md](./DEMO_SCENARIO.md) are only for repeatable product demonstration. They do not count as a creator interview, creator permission, pilot commitment, observed user test, or validation of market demand. P3 remains NOT STARTED until a real creator/authorized IP participant grants permission and a creator/fan test is observed and recorded.
+
 ## Target first partner
 
 Prefer one independent webtoon/comic author or original-fiction creator who:

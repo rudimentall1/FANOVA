@@ -44,7 +44,7 @@ Next.js App Router — apps/platform
 - Public Discover/work/creator/proof pages plus authenticated Creator Studio and contributor dashboards.
 - SIWE wallet linking/unlinking is separate from application-account identity; onchain writes remain user-initiated through the browser wallet.
 - Resend HTTP adapter is implemented but requires a real sending-only key and verified sender domain; CI does not send email.
-- The provider-neutral Docker build/Compose path in PR #59 passed full CI #597. PR #61 adds a strict startup configuration preflight before the standalone server; full CI #611 passed. No production provider or deployment is selected.
+- The provider-neutral Docker build/Compose path in PR #59 passed full CI #597. PR #61 adds a strict startup configuration preflight before the standalone server; PR CI #611 and final docs-synchronized CI #612 passed, followed by post-merge Main CI #613 and Soneium read-only check #65. These remain CI/read-only evidence. No production provider or deployment is selected.
 - No external object-storage provider is configured. Do not treat container-local files or writable layers as durable media storage.
 - Story bodies and contribution text are stored offchain in PostgreSQL. Personal data and full content are not written to the provenance contract.
 
@@ -57,7 +57,7 @@ Next.js App Router — apps/platform
 
 ## Trust boundaries
 - Client-supplied creator identity is untrusted until authenticated.
-- The local role switch and `Demo Creator` / `Demo Fan` labels are simulated demo identities, not authentication. In the onchain workflow, the signer address is read from Rabby and the contract records `msg.sender`; use that address, not a display name, as the attributable actor.
+- In the legacy `apps/web` localStorage prototype, the role switch and `Demo Creator` / `Demo Fan` labels are simulated identities, not authentication. The current `apps/platform` uses Better Auth accounts and server-side roles, but an account display name is not cryptographically bound to a wallet. In the onchain workflow, the signer address is read from Rabby and the contract records `msg.sender`; use that address, not a display name, as the attributable actor.
 - The evidence verifier now scans the contract's story-version, contribution, and decision events from deployment through a fixed verification block and reconciles them with the bundle. The implementation and unit tests pass CI; live Mainnet validation of the new scan remains pending.
 - A wallet address does not prove legal ownership of IP.
 - A hash proves integrity only when the referenced bytes can be compared; it does not prove authorship or legal rights.
