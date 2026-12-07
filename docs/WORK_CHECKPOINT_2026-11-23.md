@@ -4,7 +4,7 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 
 ## Repository state
 
-- Latest verified `main`: `5d69fdbf598469b0d61009b3bdd6d43bd7ba7fc5` (PR #60 docs merge). PR #59 Soneium read-only check [#64](https://github.com/rudimentall1/FANOVA/actions/runs/47769071371) and post-merge Main CI [#603](https://github.com/rudimentall1/FANOVA/actions/runs/47769071425) passed on code merge `8b575ca7be0f256a4ecad5e9ea9f01c331df8b80`; Main CI [#605](https://github.com/rudimentall1/FANOVA/actions/runs/47769763166) is running on the PR #60 docs merge.
+- Latest verified `main`: `5d69fdbf598469b0d61009b3bdd6d43bd7ba7fc5` (PR #60 docs merge). PR #59 Soneium read-only check [#64](https://github.com/rudimentall1/FANOVA/actions/runs/47769071371) and post-merge Main CI [#603](https://github.com/rudimentall1/FANOVA/actions/runs/47769071425) passed on code merge `8b575ca7be0f256a4ecad5e9ea9f01c331df8b80`; Main CI [#605](https://github.com/rudimentall1/FANOVA/actions/runs/47769763166) passed on the PR #60 docs merge.
 
 - Repository: [rudimentall1/FANOVA](https://github.com/rudimentall1/FANOVA)
 - Main merges since PR #50 include PR [#52 — application-process restart persistence](https://github.com/rudimentall1/FANOVA/pull/52), PR [#53 — updated working checkpoint](https://github.com/rudimentall1/FANOVA/pull/53), PR [#54 — PostgreSQL container restart persistence](https://github.com/rudimentall1/FANOVA/pull/54), PR [#55 — checkpoint update](https://github.com/rudimentall1/FANOVA/pull/55), and PR [#56 — PostgreSQL backup/restore persistence](https://github.com/rudimentall1/FANOVA/pull/56).
