@@ -41,13 +41,13 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 - **MAINNET:** existing contract deployment and recorded smoke-test evidence remain available; PR #59 Soneium read-only check #64 passed. No new Mainnet write was performed.
 - **P1.5 OPEN:** production hosting/persistence, live email delivery, deployed clean-browser journey, external object storage decision, production backup policy, and outsider review remain outstanding.
 - **P1.6 OPEN:** production read-only anchor verification and independent security audit remain outstanding.
-- **P3 NOT STARTED:** permissioned original-IP creator/fan pilot and real feedback remain outstanding.
-- **P4 INCOMPLETE:** public-safe Sony application brief and demo walkthrough are merged; founder-specific answers, applicant eligibility, real pilot/traction inputs, final demo recording, and outsider review remain outstanding.
+- **P3 NOT STARTED:** a fictional LOCAL demo scenario is prepared in `docs/DEMO_SCENARIO.md`; real creator permission, creator interviews, observed creator/fan pilot, and feedback remain outstanding.
+- **P4 INCOMPLETE:** public-safe Sony application brief and current multi-user demo walkthrough/scenario are prepared; founder-specific answers, applicant eligibility, real pilot/traction inputs, final recording, and outsider review remain outstanding.
 ## Next execution order
 
 1. Merge PR #61 after its passing full CI #611 and manual review; then confirm post-merge Main CI and Soneium read-only check.
 2. Gather founder-specific inputs for the Sony application: legal entity/jurisdiction, team background, target community, any real user interviews/metrics, market/competitor research, and token stance.
-3. Prepare an original-content demo recording. Label local workflows LOCAL and the 2026-10-30 transaction sequence as historical MAINNET placeholder-content evidence.
+3. Record the current multi-user demo using `docs/DEMO_SCENARIO.md` and `docs/DEMO_WALKTHROUGH.md`. Label local workflows LOCAL and the 2026-10-30 transaction sequence as historical MAINNET placeholder-content evidence.
 4. Compare hosting provider/region, production PostgreSQL, backup/retention, privacy, verified email sender, object storage, monitoring, and total operating cost. No paid resources, DNS records, production DBs, or provider accounts without explicit approval.
 5. After a provider and required secrets/domain are approved: deploy, verify live email, run a clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
 6. Arrange independent security review and complete the creator/fan pilot.
