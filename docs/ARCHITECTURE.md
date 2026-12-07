@@ -44,7 +44,7 @@ Next.js App Router — apps/platform
 - Public Discover/work/creator/proof pages plus authenticated Creator Studio and contributor dashboards.
 - SIWE wallet linking/unlinking is separate from application-account identity; onchain writes remain user-initiated through the browser wallet.
 - Resend HTTP adapter is implemented but requires a real sending-only key and verified sender domain; CI does not send email.
-- The provider-neutral Docker build/Compose path in PR #59 passed full CI #597. PR #61 adds a strict startup configuration preflight before the standalone server; full CI #611 passed. No production provider or deployment is selected.
+- The provider-neutral Docker build/Compose path in PR #59 passed full CI #597. PR #61 adds a strict startup configuration preflight before the standalone server; PR CI #611 and final docs-synchronized CI #612 passed, followed by post-merge Main CI #613 and Soneium read-only check #65. These remain CI/read-only evidence. No production provider or deployment is selected.
 - No external object-storage provider is configured. Do not treat container-local files or writable layers as durable media storage.
 - Story bodies and contribution text are stored offchain in PostgreSQL. Personal data and full content are not written to the provenance contract.
 
