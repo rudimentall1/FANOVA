@@ -179,6 +179,12 @@ jobs:
           RESEND_API_KEY=re_ci_only_placeholder \
           FANOVA_EMAIL_FROM='FANOVA <no-reply@example.com>' \
           docker compose -f docker-compose.production.yml config --quiet
+      - name: Smoke test production migration container
+        working-directory: apps/platform
+        run: |
+          docker run --rm --network host \
+            -e DATABASE_URL=postgres://fanova:fanova_dev_only@127.0.0.1:5432/fanova \
+            fanova-platform-migrate:ci
       - name: Smoke test standalone production container
         working-directory: apps/platform
         run: |
