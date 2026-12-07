@@ -1,0 +1,14 @@
+.git
+node_modules
+.next
+out
+dist
+coverage
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.log
+.DS_Store
