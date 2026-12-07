@@ -205,3 +205,11 @@ This file is the append-only record of material project decisions. New decisions
 - **Change:** apply npm overrides and matching lockfile resolutions to `ws@8.23.1` in both `apps/web` (transitive through `ethers@6.17.0`) and `apps/platform` (transitive through `viem@2.58.4`), using the registry tarball integrity.
 - **Boundary:** the `apps/web` fix affects the browser/ABI test package; the `apps/platform` fix affects the production dependency graph. No application source or contract behavior changes.
 - **Validation status:** pending PR CI after both lockfile updates; do not mark the finding closed until both `npm ci` runs, audit reports, and the full workflow pass and the installed trees are verified.
+
+
+## Public provenance proof detail route — 2026-12-07
+
+- **Implementation:** PR #58 adds `/proof/[id]` and direct links from the public Story/Contribution provenance panels. It reuses the existing `isPublicAnchorVerified` predicate and compares authoritative Story, Contribution, and Creator Decision hashes against the stored verification snapshot.
+- **Privacy:** Story proof requires a published parent work; historical versions remain visible while the work remains published. Contribution and decision proof requires a published parent work plus `status=approved` and `isPublic=true`. Pending/private/rejected/non-public contribution records return 404.
+- **Evidence:** E2E covers public Story proof, pending/private 404, approved contribution proof, creator-decision proof, and historical Story proof after a newer version is published. Test-first RED run [CI #570](https://github.com/rudimentall1/FANOVA/actions/runs/47763693810) confirmed the route was absent before implementation. Full acceptance workflow [PR CI #584](https://github.com/rudimentall1/FANOVA/actions/runs/47765352739) passed on exact PR head `088f40a2be94e4b6ce4f7e5b30b300217cab8d6a`. It passed the browser proof-page assertions, npm audits, TypeScript, unit/authorization tests, migration/schema checks, production build, app/PostgreSQL restart persistence, and backup/restore.
+- **Boundary:** LOCAL/CI feature only. No Mainnet writes, production database, deployment, or independent audit. P1.5/P1.6 remain open.

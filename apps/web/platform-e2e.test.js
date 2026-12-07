@@ -16,7 +16,8 @@ const e2eCreatorSigner = "0x1111111111111111111111111111111111111111";
 const e2eContributorSigner = "0x2222222222222222222222222222222222222222";
 
 function bootstrapProvenance(mode, ...args) {
-  execFileSync("node", [provenanceBootstrap, mode, ...args], { cwd: platformDir, env: process.env, stdio: "pipe" });
+  const output = execFileSync("node", [provenanceBootstrap, mode, ...args], { cwd: platformDir, env: process.env, encoding: "utf8", stdio: "pipe" });
+  return JSON.parse(output.trim().split(/\r?\n/).at(-1));
 }
 
 function readLog() {
@@ -263,7 +264,16 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     await creatorPage.getByText("By FANOVA creator").waitFor();
 
     // Seed a synthetic, fully bound Story proof in the isolated CI database.
-    bootstrapProvenance("seed-story", slug, creatorEmail, e2eCreatorSigner);
+    const seededStoryProof = bootstrapProvenance("seed-story", slug, creatorEmail, e2eCreatorSigner);
+    assert.ok(seededStoryProof.anchorId, "the seeded Story anchor must expose its persisted ID to the isolated E2E test");
+    await creatorPage.goto(`${baseUrl}/works/${slug}`);
+    await creatorPage.getByRole("link", { name: "View proof details" }).waitFor();
+    const storyProofResponse = await creatorPage.goto(`${baseUrl}/proof/${seededStoryProof.anchorId}`);
+    assert.equal(storyProofResponse?.status(), 200, "a published Story provenance record must have a public proof detail page");
+    await creatorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
+    await creatorPage.getByText("MAINNET · VERIFIED").waitFor();
+    await creatorPage.getByText("StoryVersionRegistered").first().waitFor();
+    await creatorPage.getByRole("link", { name: "Verify transaction on Blockscout" }).waitFor();
 
     // A separate reader signs up, verifies email, and returns directly to the contribution form.
     const contributorPage = await registerAndVerify(
@@ -403,6 +413,8 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     }, { id: firstId, key: contributionIntentKey, signer: e2eContributorSigner });
     assert.equal(contributionIntent.status, 201, "initial contribution intent must be created");
     assert.equal(contributionIntent.body.anchor.expectedSignerAddress.toLowerCase(), contributionIntent.signer.toLowerCase());
+    const privateContributionProof = await contributorPage.goto(`${baseUrl}/proof/${contributionIntent.body.anchor.id}`);
+    assert.equal(privateContributionProof?.status(), 404, "pending/private contribution provenance must not be publicly readable");
     const crossAccountIntentReplay = await adminPage.evaluate(async ({ id, key }) => {
       const response = await fetch("/api/contributions/" + id + "/provenance/intent", {
         method: "POST",
@@ -470,6 +482,12 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     );
 
 
+    const publicContributionProof = await contributorPage.goto(`${baseUrl}/proof/${contributionIntent.body.anchor.id}`);
+    assert.equal(publicContributionProof?.status(), 200, "approved public contribution provenance must become readable");
+    await contributorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
+    await contributorPage.getByText("MAINNET · VERIFIED").waitFor();
+    await contributorPage.getByText("ContributionRegistered").first().waitFor();
+
     // Creator decision intent replay remains available after the creator unlinks.
     const decisionIntentKey = "123e4567-e89b-42d3-a456-426614174003";
     const decisionIntent = await creatorPage.evaluate(async ({ id, key, signer }) => {
@@ -482,6 +500,11 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     }, { id: firstId, key: decisionIntentKey, signer: e2eCreatorSigner });
     assert.equal(decisionIntent.status, 200, "creator decision action should already have prepared its single provenance intent");
     assert.equal(decisionIntent.body.anchor.expectedSignerAddress.toLowerCase(), decisionIntent.signer.toLowerCase());
+    const publicDecisionProof = await creatorPage.goto(`${baseUrl}/proof/${decisionIntent.body.anchor.id}`);
+    assert.equal(publicDecisionProof?.status(), 200, "an approved public contribution decision must have a public proof page");
+    await creatorPage.getByText("Creator decision anchor").first().waitFor();
+    await creatorPage.getByText("LOCAL", { exact: true }).waitFor();
+    await creatorPage.getByText("ContributionDecided").waitFor();
     bootstrapProvenance("unlink-user", creatorEmail);
 
     const replayedDecisionIntent = await creatorPage.evaluate(async ({ id, key, signer }) => {
@@ -537,6 +560,9 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     await creatorPage.getByRole("button", { name: "Publish work" }).click();
     await creatorPage.waitForURL(new RegExp(`/works/${slug}$`), { timeout: 15_000 });
     await creatorPage.getByRole("heading", { name: "E2E Story Revised" }).waitFor();
+    const historicalStoryProof = await creatorPage.goto(`${baseUrl}/proof/${seededStoryProof.anchorId}`);
+    assert.equal(historicalStoryProof?.status(), 200, "a previously published Story proof must remain public after a newer version is published");
+    await creatorPage.getByText("Published story version 1").waitFor();
 
     await contributorPage.goto(`${baseUrl}/dashboard/contributions`);
     const staleRow = contributorPage.locator(".work-row").filter({ hasText: secondTitle });

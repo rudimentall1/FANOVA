@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { isPublicAnchorVerified } from "@/lib/provenance-anchor-selection";
 
 type AnchorEvidence = {
+  id: string;
   status: string;
   transactionHash: string | null;
   blockNumber: string | null;
@@ -34,7 +36,8 @@ export function PublicAnchorEvidence({
   ambiguous = false,
   expectedHashes,
   expectedSignerAddress,
-  expectedEntityId
+  expectedEntityId,
+  showDetailsLink = true
 }: {
   label: string;
   expectedEvent: string;
@@ -44,6 +47,7 @@ export function PublicAnchorEvidence({
   expectedHashes: Record<string, string | null | undefined>;
   expectedSignerAddress: string | null;
   expectedEntityId: string | null;
+  showDetailsLink?: boolean;
 }) {
   const verified = isPublicAnchorVerified({
     anchor,
@@ -91,6 +95,9 @@ export function PublicAnchorEvidence({
           ? "Multiple verified anchors exist for this record. Public verification is withheld pending reconciliation."
           : "No verified Soneium transaction is published for this record."}</p>
       )}
+      {anchor && showDetailsLink ? (
+        <Link className="text-link" href={`/proof/${anchor.id}`}>View proof details</Link>
+      ) : null}
     </div>
   );
 }

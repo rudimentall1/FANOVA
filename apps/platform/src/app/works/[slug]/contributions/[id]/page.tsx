@@ -49,6 +49,7 @@ export default async function PublicContributionPage({ params }: { params: Promi
   const contributionIdentity = deriveContributionIdentity(entry.contributionId);
 
   const anchorFields = {
+    id: provenanceAnchor.id,
     status: provenanceAnchor.status, transactionHash: provenanceAnchor.transactionHash,
     blockNumber: provenanceAnchor.blockNumber, verifiedAt: provenanceAnchor.verifiedAt,
     eventName: provenanceAnchor.eventName, chainId: provenanceAnchor.chainId,

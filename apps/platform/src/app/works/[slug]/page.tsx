@@ -63,6 +63,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
     .limit(20);
 
   const storyAnchorFields = {
+    id: provenanceAnchor.id,
     status: provenanceAnchor.status,
     transactionHash: provenanceAnchor.transactionHash,
     blockNumber: provenanceAnchor.blockNumber,
@@ -101,6 +102,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
     : null;
 
   const contributionAnchorFields = {
+    id: provenanceAnchor.id,
     contributionId: provenanceAnchor.contributionId,
     operationType: provenanceAnchor.operationType,
     status: provenanceAnchor.status,
