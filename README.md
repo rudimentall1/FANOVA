@@ -51,6 +51,8 @@ Before implementation tasks, read [`AGENTS.md`](./AGENTS.md) and [`docs/PROJECT_
 - [Architecture and security boundaries](./docs/ARCHITECTURE.md)
 - [Multi-user application stack decision](./docs/STACK_DECISION.md)
 - [Provider-neutral Docker deployment guide](./docs/DEPLOYMENT.md)
+- [Sony application preparation brief](./docs/SONY_APPLICATION_BRIEF.md)
+- [Sony demo walkthrough](./docs/DEMO_WALKTHROUGH.md)
 - [Roadmap and current gates](./docs/ROADMAP.md)
 - [Sony application evidence map](./docs/APPLICATION_EVIDENCE_MAP.md)
 - [Competitive landscape](./docs/COMPETITIVE_LANDSCAPE.md)
