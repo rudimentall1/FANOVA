@@ -197,3 +197,11 @@ This file is the append-only record of material project decisions. New decisions
 - **Delivered:** PR #56 adds a CI-only PostgreSQL custom-format logical backup, archive inspection for the work-version/contribution tables and data, restore into a newly created empty database, and public API/page read-back using a fresh Next.js process connected to the restored database.
 - **Validation:** PR acceptance [CI #557](https://github.com/rudimentall1/FANOVA/actions/runs/45134548257) passed on exact PR head `ac3198491ccc4ff5c8cde40f58ee803b6785f8e0`; post-merge Main CI [#558](https://github.com/rudimentall1/FANOVA/actions/runs/45135025070) passed on `12f84df96fbde8b569d7815575253ca88d16b0f0`.
 - **Boundary:** LOCAL ephemeral-CI evidence only. No production backup/restore, encryption, retention, point-in-time recovery, data-volume/host-loss recovery, failover, RPO/RTO or Mainnet data has been verified. P1.5/P1.6 remain open.
+
+
+## Security maintenance — browser-test WebSocket dependency (2026-12-07)
+
+- **Finding:** the pinned browser-test dependency graph resolved `ws@8.21.0` transitively through `ethers@6.17.0`; GitHub-reviewed advisory GHSA-37g9-w4hg-h9qr / CVE-2026-140009 marks ws releases before 8.23.0 as affected.
+- **Change:** apply an `apps/web` npm override and lockfile resolution to `ws@8.23.1`, the current patched 8.x release selected for the existing ethers major line.
+- **Boundary:** this is limited to the browser/ABI test package, not the production Next.js platform dependency graph. No runtime application or contract behavior changes.
+- **Validation status:** pending PR CI after the lockfile update; do not mark the finding closed until `npm ci`, audit, and the full workflow pass and the installed tree is verified.
