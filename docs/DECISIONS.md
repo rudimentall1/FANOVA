@@ -202,6 +202,6 @@ This file is the append-only record of material project decisions. New decisions
 ## Security maintenance — browser-test WebSocket dependency (2026-12-07)
 
 - **Finding:** the pinned browser-test dependency graph resolved `ws@8.21.0` transitively through `ethers@6.17.0`; GitHub-reviewed advisory GHSA-37g9-w4hg-h9qr / CVE-2026-140009 marks ws releases before 8.23.0 as affected.
-- **Change:** apply an `apps/web` npm override and lockfile resolution to `ws@8.23.1`, the current patched 8.x release selected for the existing ethers major line.
-- **Boundary:** this is limited to the browser/ABI test package, not the production Next.js platform dependency graph. No runtime application or contract behavior changes.
-- **Validation status:** pending PR CI after the lockfile update; do not mark the finding closed until `npm ci`, audit, and the full workflow pass and the installed tree is verified.
+- **Change:** apply npm overrides and matching lockfile resolutions to `ws@8.23.1` in both `apps/web` (transitive through `ethers@6.17.0`) and `apps/platform` (transitive through `viem@2.58.4`), using the registry tarball integrity.
+- **Boundary:** the `apps/web` fix affects the browser/ABI test package; the `apps/platform` fix affects the production dependency graph. No application source or contract behavior changes.
+- **Validation status:** pending PR CI after both lockfile updates; do not mark the finding closed until both `npm ci` runs, audit reports, and the full workflow pass and the installed trees are verified.
