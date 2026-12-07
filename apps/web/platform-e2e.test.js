@@ -53,9 +53,9 @@ async function registerAndVerify(context, name, email, callbackURL = "/dashboard
   return page;
 }
 
-async function submitContribution(page, slug, title, text) {
+async function submitContribution(page, slug, title, text, type = "fan_art") {
   await page.goto(`${baseUrl}/works/${slug}/contribute`);
-  await page.getByLabel("Contribution type").selectOption("fan_art");
+  await page.getByLabel("Contribution type").selectOption(type);
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Your contribution").fill(text);
   await page.getByLabel("I have read and acknowledge the current permitted-use rules.").check();
@@ -605,6 +605,163 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     await creatorContext.close();
     await contributorContext.close();
     await secondContributorContext.close();
+    await browser.close();
+  }
+});
+
+
+test("FANOVA current-platform demo scenario: creator-approved adaptation is public", { timeout: 240_000 }, async () => {
+  assert.ok(platformDir, "FANOVA_PLATFORM_DIR must be configured");
+  assert.ok(adminBootstrap, "FANOVA_ADMIN_BOOTSTRAP_SCRIPT must be configured");
+
+  const browser = await chromium.launch({ headless: true });
+  const adminContext = await browser.newContext();
+  const creatorContext = await browser.newContext();
+  const contributorContext = await browser.newContext();
+  const readerContext = await browser.newContext();
+
+  const adminEmail = "scenario-admin@fanova.test";
+  const creatorEmail = "scenario-creator@fanova.test";
+  const contributorEmail = "scenario-contributor@fanova.test";
+  const readerEmail = "scenario-reader@fanova.test";
+  const workTitle = "The Bell Under North Quay";
+  const contributionTitle = "The Answer in Brass";
+
+  const sourceStory = [
+    "At North Quay, the flood bell had been silent for thirty-two years. The station beneath the quay was sealed after the river crossed the lower streets, and every new city map left a blank square where its entrance had been.",
+    "At 02:13, Mira Vale heard the bell through the floor of her repair shop.",
+    "It rang once, paused, then twice: the old harbour signal for a jammed floodgate. Mira found a brass service key inside her mother's toolbox and used it on a narrow stair hidden behind the disused ticket board.",
+    "The station below was dry. That was the first impossible thing. The second was a fresh chalk mark on the control cabinet: seven short lines, one longer line, then a question mark.",
+    "Mira turned the key. A speaker crackled.",
+    "\"Is the upper channel still open?\" asked a voice.",
+    "She knew it from the city's archive recordings. It belonged to Niko Renn, the signal keeper who had vanished in the flood thirty-two years earlier.",
+    "Mira looked at the bell rope. Dust covered it except for a clean handprint.",
+    "She did not answer. She wrote the question in her notebook and climbed back toward the quay.",
+    "Above her, the river was low. Beneath her, the bell rang again, this time once.",
+    "Someone was waiting for a reply."
+  ].join("\n\n");
+
+  const fanContribution = [
+    "Mira returned to the station with the old harbour signal chart. She did not touch the gate controls. Instead, she tapped the brass key against the pipe: two quick beats, one slow.",
+    "The speaker answered with a burst of static, then three knocks from somewhere beyond the wall.",
+    "On the chart, that pattern meant: line damaged, message received.",
+    "Mira set the key against the speaker grille. \"I can hear you,\" she said. \"Tell me what you need.\"",
+    "For a long moment there was only the sound of water moving through the foundations.",
+    "Then Niko's voice came back, weaker than before.",
+    "\"Don't open the gate. Find the second bell.\"",
+    "Mira looked up. The station's ceiling held one iron hook, empty except for a fresh circle in the dust.",
+    "She wrote the words in her notebook. When she climbed out, the river had begun to rise.",
+    "At North Quay, a second bell rang from somewhere the city map still showed as blank."
+  ].join("\n\n");
+
+  try {
+    const adminPage = await registerAndVerify(adminContext, "Scenario Admin", adminEmail);
+    execFileSync("node", [adminBootstrap], {
+      cwd: platformDir,
+      env: { ...process.env, ADMIN_EMAIL: adminEmail },
+      stdio: "pipe"
+    });
+    await adminPage.goto(`${baseUrl}/admin/creator-requests`);
+    await adminPage.getByRole("heading", { name: "Creator applications." }).waitFor();
+
+    const creatorPage = await registerAndVerify(creatorContext, "Demo Creator", creatorEmail);
+    await creatorPage.goto(`${baseUrl}/dashboard/creator-access`);
+    await creatorPage.getByLabel("What do you create, and what would you publish on FANOVA?").fill(
+      "I publish original speculative fiction and want to invite non-commercial written continuations under clear creator-defined rules."
+    );
+    await creatorPage.getByRole("button", { name: "Submit creator application" }).click();
+    await creatorPage.getByRole("heading", { name: "Application under review." }).waitFor();
+
+    await adminPage.reload();
+    const application = adminPage.locator(".request-card").filter({ hasText: creatorEmail });
+    await application.waitFor({ state: "visible" });
+    const approvalResponse = adminPage.waitForResponse((response) =>
+      response.url().includes("/api/admin/creator-requests/") &&
+      response.request().method() === "POST"
+    );
+    await application.getByRole("button", { name: "Approve creator" }).click();
+    const approval = await approvalResponse;
+    assert.equal(approval.status(), 200, `creator approval failed: ${approval.status()} ${await approval.text()}`);
+    execFileSync("node", [adminBootstrap], {
+      cwd: platformDir,
+      env: { ...process.env, ADMIN_EMAIL: creatorEmail, ROLE_TO_CHECK: "creator" },
+      stdio: "pipe"
+    });
+
+    await creatorPage.goto(`${baseUrl}/studio/works/new`);
+    await creatorPage.getByLabel("Story title").fill(workTitle);
+    await creatorPage.getByLabel("Short synopsis").fill(
+      "A repairer hears a flood-warning bell from a sealed station and discovers a message from the signal keeper who vanished decades ago."
+    );
+    await creatorPage.getByLabel("Original work").fill(sourceStory);
+    await creatorPage.getByLabel("Fan art").uncheck();
+    await creatorPage.getByLabel("Translations").uncheck();
+    await creatorPage.getByLabel("Adaptations and derivative stories").check();
+    await creatorPage.getByLabel("Commercial use").uncheck();
+    await creatorPage.getByLabel("Attribution required").check();
+    await creatorPage.getByLabel("Additional terms").fill(
+      "Demo-only terms, not a legal licence. Submit one text-only continuation of up to 800 words immediately after the source scene. Keep Mira as viewpoint character and preserve established facts. Do not reveal whether Niko survived, do not operate the floodgate, and leave the central mystery unresolved. No third-party characters, brands, settings, sale, paid distribution, tokenization, merchandise, or external publication. Credit the source as The Bell Under North Quay by Demo Creator."
+    );
+    await creatorPage.getByRole("button", { name: "Publish work" }).click();
+    await creatorPage.waitForURL((url) => /^\/works\/[^/]+$/.test(url.pathname), { timeout: 15_000 });
+    const slug = new URL(creatorPage.url()).pathname.split("/").pop();
+    await creatorPage.getByRole("heading", { name: workTitle }).waitFor();
+    await creatorPage.getByText("Fan art not permitted").waitFor();
+    await creatorPage.getByText("Translations not permitted").waitFor();
+    await creatorPage.getByText("Adaptations allowed").waitFor();
+
+    const contributorPage = await registerAndVerify(
+      contributorContext,
+      "Demo Contributor",
+      contributorEmail,
+      `/works/${slug}/contribute`
+    );
+    await contributorPage.getByRole("heading", { name: workTitle }).waitFor();
+    const availableTypes = await contributorPage.getByLabel("Contribution type").locator("option").allTextContents();
+    assert.deepEqual(availableTypes, ["Adaptation"], "the contribution form must expose only the permitted adaptation type");
+
+    const contributionId = await submitContribution(
+      contributorPage,
+      slug,
+      contributionTitle,
+      fanContribution,
+      "adaptation"
+    );
+
+    await creatorPage.goto(`${baseUrl}/studio/works/${slug}/submissions`);
+    const review = creatorPage.locator(".contribution-card").filter({ hasText: contributionTitle });
+    await review.waitFor({ state: "visible" });
+    await review.getByLabel("Make this approved contribution public").check();
+    const decisionResponse = creatorPage.waitForResponse((response) =>
+      response.url().includes(`/api/contributions/${contributionId}/decision`) &&
+      response.request().method() === "POST"
+    );
+    await review.getByRole("button", { name: "Record decision" }).click();
+    const decision = await decisionResponse;
+    assert.equal(decision.status(), 200, `creator decision failed: ${decision.status()} ${await decision.text()}`);
+    const decisionBody = await decision.json();
+    assert.equal(decisionBody.contribution?.status, "approved");
+    // The decision API intentionally returns only the id and status; public visibility is verified below through the public work page and contribution route.
+    await review.getByText("approved").waitFor();
+
+    await contributorPage.goto(`${baseUrl}/dashboard/contributions`);
+    await contributorPage.getByText(contributionTitle).waitFor();
+    await contributorPage.getByText("approved").waitFor();
+
+    await creatorPage.goto(`${baseUrl}/works/${slug}`);
+    await creatorPage.locator(".public-contribution-link").filter({ hasText: contributionTitle }).waitFor({ state: "visible" });
+    await contributorPage.goto(`${baseUrl}/works/${slug}/contributions/${contributionId}`);
+    await contributorPage.getByRole("heading", { name: contributionTitle }).waitFor();
+    await contributorPage.getByText("PROVENANCE EVIDENCE").waitFor();
+
+    const readerPage = await registerAndVerify(readerContext, "Demo Reader", readerEmail);
+    await readerPage.goto(`${baseUrl}/studio/works/new`);
+    await readerPage.waitForURL(/\/dashboard$/, { timeout: 15_000 });
+  } finally {
+    await adminContext.close();
+    await creatorContext.close();
+    await contributorContext.close();
+    await readerContext.close();
     await browser.close();
   }
 });
