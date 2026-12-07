@@ -4,7 +4,7 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 
 ## Repository state
 
-- Latest verified `main`: `2ca48042a25dc6dc74b6edf3ac5e3ccb4903e2cd`; post-merge Main CI #569 and Soneium read-only check #62 passed.
+- Latest verified `main`: `da1fca824dc637a29d6a833a4ac1f355e40f8f9c` (PR #58 merge). Post-merge Main CI #587 and Soneium read-only check #63 are running.
 
 - Repository: [rudimentall1/FANOVA](https://github.com/rudimentall1/FANOVA)
 - Main merges since PR #50 include PR [#52 — application-process restart persistence](https://github.com/rudimentall1/FANOVA/pull/52), PR [#53 — updated working checkpoint](https://github.com/rudimentall1/FANOVA/pull/53), PR [#54 — PostgreSQL container restart persistence](https://github.com/rudimentall1/FANOVA/pull/54), PR [#55 — checkpoint update](https://github.com/rudimentall1/FANOVA/pull/55), and PR [#56 — PostgreSQL backup/restore persistence](https://github.com/rudimentall1/FANOVA/pull/56).
@@ -22,21 +22,21 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 - PR #55 docs CI [#555](https://github.com/rudimentall1/FANOVA/actions/runs/45133484963) passed on exact PR head `3c50d91f0f1cfdadf5f156140d32adc39c492bc4`; post-merge Main CI [#556](https://github.com/rudimentall1/FANOVA/actions/runs/45133868600) passed against `c56208d25ea5c19fb86f30276d2d88447910caab`.
 - PR #56 full workflow [PR CI #557](https://github.com/rudimentall1/FANOVA/actions/runs/45134548257) passed on exact PR head `ac3198491ccc4ff5c8cde40f58ee803b6785f8e0`; post-merge Soneium read-only check [#61](https://github.com/rudimentall1/FANOVA/actions/runs/45133868355) passed against `c56208d25ea5c19fb86f30276d2d88447910caab`. Post-merge Main CI [#558](https://github.com/rudimentall1/FANOVA/actions/runs/45135025070) is green on current main `12f84df96fbde8b569d7815575253ca88d16b0f0`.
 
-## Current audit — 2026-12-07 (refreshed after PR #57)
+## Current audit — 2026-12-07 (after PR #58 merge)
 
-- **PR #57** ([mandatory documentation lifecycle rules, documentation reconciliation, and dependency security fix](https://github.com/rudimentall1/FANOVA/pull/57)) merged as `2ca48042a25dc6dc74b6edf3ac5e3ccb4903e2cd`.
-- PR acceptance [CI #568](https://github.com/rudimentall1/FANOVA/actions/runs/47763141505) passed on final PR head `c19c5ca734538c751a221145a2d619c57a0e484b`; post-merge Main CI [#569](https://github.com/rudimentall1/FANOVA/actions/runs/47763519055) and Soneium read-only check [#62](https://github.com/rudimentall1/FANOVA/actions/runs/47763519206) passed on merge commit `2ca48042a25dc6dc74b6edf3ac5e3ccb4903e2cd`.
-- PR #57 fixed GHSA-37g9-w4hg-h9qr / CVE-2026-140009 by overriding and locking `ws@8.23.1` in both `apps/web` (`ethers`) and `apps/platform` (`viem`). CI #568 reported zero info/low/moderate/high/critical advisories for both dependency graphs; 14 Vitest files passed, schema checks and production build passed, and PostgreSQL restart + backup/restore passed.
-- The prior PR #57 review finding about the incorrect PR #56 CI reference was fixed and its review thread resolved. A fresh Codex review was unavailable due review quota; the final diff was manually checked.
-- **PR #58** ([public provenance proof detail pages](https://github.com/rudimentall1/FANOVA/pull/58)) is OPEN/DRAFT on branch `feature/public-provenance-proof-pages`. It adds `/proof/[id]`, links from public Story/Contribution evidence, strict public visibility gates, and E2E coverage for Story, Contribution, Creator Decision, private/pending 404, and historical Story proofs.
-- Test-first RED [CI #570](https://github.com/rudimentall1/FANOVA/actions/runs/47763693810) confirmed the Story proof route returned 404 before implementation. The full workflow [PR CI #584](https://github.com/rudimentall1/FANOVA/actions/runs/47765352739) passed on exact current PR head `088f40a2be94e4b6ce4f7e5b30b300217cab8d6a`, including the multi-account proof-page E2E, TypeScript, migrations/schema, production build, app restart, PostgreSQL restart, and backup/restore. PR #58 remains OPEN/DRAFT pending final manual review and merge.
-- No production server, database, DNS, email provider, paid resource, contract, or Mainnet state was changed in this work.
+- **PR #57** ([mandatory documentation lifecycle rules, documentation reconciliation, and dependency security fix](https://github.com/rudimentall1/FANOVA/pull/57)) merged as `2ca48042a25dc6dc74b6edf3ac5e3ccb4903e2cd`. PR CI #568 and post-merge Main CI #569 passed; both `apps/web` and `apps/platform` reported zero npm advisories after locking `ws@8.23.1`.
+- **PR #58** ([public provenance proof detail pages](https://github.com/rudimentall1/FANOVA/pull/58)) merged as `da1fca824dc637a29d6a833a4ac1f355e40f8f9c`. Full PR workflow [CI #586](https://github.com/rudimentall1/FANOVA/actions/runs/47765834047) passed on exact PR head `ac0327b64aba3a514101663a3667365ac3146c42`, including Story, private/pending 404, approved Contribution, Creator Decision, historical Story proof E2E, TypeScript, unit tests, migrations/schema, production build, app/PostgreSQL restart, and backup/restore. Main post-merge CI #587 and Soneium read-only check #63 are running.
+- Codex automated review could not complete on PR #58 because the account review usage limit was reached. The diff and privacy gates were manually inspected; do not describe this as an independent security review. P1.6 remains OPEN.
+- **PR #59 work in progress** on branch `feature/docker-deployment-path`: Next.js standalone output, multi-stage runtime/migration Dockerfile, non-root app image, loopback-only production Compose example, safe `.env.production.example`, `.dockerignore`, deployment guide, and CI steps to build both targets, validate Compose, run the migration image, and smoke-test the runtime against disposable PostgreSQL.
+- PR #59 has not yet been opened as a pull request at this checkpoint. Its CI has not yet run. Do not claim container build or runtime smoke tests passed until GitHub Actions completes.
+- Documentation audit also corrected stale baseline claims: `PROJECT_SKELETON.md` and `ARCHITECTURE.md` now distinguish the implemented LOCAL multi-user platform from the original `apps/web` prototype and from production deployment.
+- No production server, database, DNS, email provider, paid resource, contract, or Mainnet state was created or changed.
 
 ## Current acceptance status — 2026-12-07
 
-- **LOCAL:** multi-user platform journeys, PostgreSQL/app restart persistence, logical backup/restore, and the public proof-detail route are covered by isolated CI; PR CI #584 passed the proof-page privacy and historical-version E2E.
+- **LOCAL:** multi-user platform and public proof detail pages pass isolated CI. PR #59 container build/runtime work is pending CI.
 - **MAINNET:** existing contract deployment and recorded smoke-test evidence remain available; no new Mainnet write was performed.
-- **P1.5 OPEN:** production hosting/persistence, live email delivery, deployed clean-browser journey, and outsider review remain outstanding.
+- **P1.5 OPEN:** production hosting/persistence, live email delivery, deployed clean-browser journey, external object storage decision, production backup policy, and outsider review remain outstanding.
 - **P1.6 OPEN:** production read-only anchor verification and independent security audit remain outstanding.
 - **P3 NOT STARTED:** permissioned original-IP creator/fan pilot and real feedback remain outstanding.
 - **P4 INCOMPLETE:** founder-specific application answers, final demo recording, and outsider review remain outstanding. The former internal target of 2026-12-15 is not the official deadline. The public Sony intake was previously stated as through end of December 2026; no exact final day/time was published in the checked materials.
@@ -192,12 +192,11 @@ Internal target for the Sony application/demo is December 15, 2026. Do not prese
 
 ## Next execution order
 
-1. Finish PR #58: confirm the latest full CI passes, manually inspect the public proof route/privacy gates, then merge.
-2. Add a provider-portable Docker build and release/migration path with CI verification; do not provision infrastructure or select a paid provider.
-3. Prepare the Sony submission/demo evidence from already verified behavior, with explicit LOCAL/MAINNET/INDEPENDENTLY VERIFIED labels and founder-input placeholders.
-4. Compare hosting/database options, region, backup/restore, privacy, Next.js runtime compatibility, email sender requirements, and total cost. No paid resources, DNS records, production DBs, or provider accounts without explicit approval.
-5. After a provider and required secrets/domain are approved: deploy, verify live email, run a clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
-6. Arrange independent security review and complete the creator/fan pilot.
+1. Open PR #59 after Docker/Compose and docs review; wait for container build, migration-target smoke, runtime health, and full platform CI to pass, then merge.
+2. After packaging is green, prepare the Sony submission/demo evidence from already verified behavior, with explicit LOCAL/MAINNET/INDEPENDENTLY VERIFIED labels and founder-input placeholders.
+3. Compare hosting provider/region, production PostgreSQL, backup/retention, privacy, verified email sender, object storage, monitoring, and total operating cost. No paid resources, DNS records, production DBs, or provider accounts without explicit approval.
+4. After a provider and required secrets/domain are approved: deploy, verify live email, run a clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
+5. Arrange independent security review and complete the creator/fan pilot.
 ## Key links
 
 - [Roadmap](ROADMAP.md)
