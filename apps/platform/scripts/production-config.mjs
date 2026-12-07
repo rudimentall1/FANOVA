@@ -7,10 +7,18 @@ const RESERVED_HOSTS = new Set([
   "::1",
   "[::1]"
 ]);
+const RESERVED_SUFFIXES = [
+  ".example.com",
+  ".example.net",
+  ".example.org",
+  ".example",
+  ".test",
+  ".invalid"
+];
 
 function isReservedHost(hostname) {
   const host = hostname.toLowerCase();
-  return RESERVED_HOSTS.has(host) || /\.(example|test|invalid)$/.test(host);
+  return RESERVED_HOSTS.has(host) || RESERVED_SUFFIXES.some((suffix) => host.endsWith(suffix));
 }
 
 function parseHttpsOrigin(value, name, errors) {
@@ -76,11 +84,14 @@ export function validateProductionEnvironment(
     ) {
       errors.push("DATABASE_URL must not point to loopback in a production deployment.");
     }
+    if (isReservedHost(dbHost) && !ciFixturesAllowed) {
+      errors.push("DATABASE_URL must not use a reserved example hostname.");
+    }
   }
 
   const secret = env.BETTER_AUTH_SECRET ?? "";
-  if (secret.length < 32 || /[\r\n]/.test(secret)) {
-    errors.push("BETTER_AUTH_SECRET must contain at least 32 characters and no line breaks.");
+  if (secret.length < 32 || /\s/.test(secret)) {
+    errors.push("BETTER_AUTH_SECRET must contain at least 32 non-whitespace characters.");
   } else if (
     !ciFixturesAllowed &&
     /(placeholder|replace-with|change-me|build-only|ci-only|example)/i.test(secret)
