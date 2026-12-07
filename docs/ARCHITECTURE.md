@@ -1,6 +1,6 @@
 # FANOVA Architecture
 
-**Status (2026-12-07):** the multi-user Next.js platform, PostgreSQL/Drizzle persistence, Better Auth accounts, creator/contributor workflows, wallet linking/unlinking, and public proof-detail pages are implemented locally and pass isolated CI. Provider-neutral Docker packaging is implemented in PR #59 and full CI #588 passed; no production host/provider or production database is selected. Production email delivery, external object storage, production-persisted anchors, clean-browser deployment verification, and independent security review remain open. The provenance contract is deployed on Soneium Mainnet at `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`. The wallet path has completed one user-approved Story registration, Contribution registration, and Creator decision sequence on Mainnet. FANOVA's read-only evidence-bundle verifier returned `VERIFIED` for the recorded export. This is a project-verifier result, not a third-party audit or certification. Transaction details are recorded in `docs/DEMO_AND_EVIDENCE.md`.
+**Status (2026-12-07):** the multi-user Next.js platform, PostgreSQL/Drizzle persistence, Better Auth accounts, creator/contributor workflows, wallet linking/unlinking, and public proof-detail pages are implemented locally and pass isolated CI. Provider-neutral Docker packaging is implemented in PR #59 and full CI #597 passed; no production host/provider or production database is selected. Production email delivery, external object storage, production-persisted anchors, clean-browser deployment verification, and independent security review remain open. The provenance contract is deployed on Soneium Mainnet at `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`. The wallet path has completed one user-approved Story registration, Contribution registration, and Creator decision sequence on Mainnet. FANOVA's read-only evidence-bundle verifier returned `VERIFIED` for the recorded export. This is a project-verifier result, not a third-party audit or certification. Transaction details are recorded in `docs/DEMO_AND_EVIDENCE.md`.
 
 ## Current system shape
 
@@ -44,7 +44,7 @@ Next.js App Router — apps/platform
 - Public Discover/work/creator/proof pages plus authenticated Creator Studio and contributor dashboards.
 - SIWE wallet linking/unlinking is separate from application-account identity; onchain writes remain user-initiated through the browser wallet.
 - Resend HTTP adapter is implemented but requires a real sending-only key and verified sender domain; CI does not send email.
-- The provider-neutral Docker build/Compose path is being validated in PR #59. No production provider or deployment is selected.
+- The provider-neutral Docker build/Compose path in PR #59 passed full CI #597. No production provider or deployment is selected.
 - No external object-storage provider is configured. Do not treat container-local files or writable layers as durable media storage.
 - Story bodies and contribution text are stored offchain in PostgreSQL. Personal data and full content are not written to the provenance contract.
 
