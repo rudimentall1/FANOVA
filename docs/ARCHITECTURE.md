@@ -1,24 +1,31 @@
 # FANOVA Architecture
 
-**Status (2026-10-30):** the local web workflow and provenance contract are implemented. The contract is deployed on Soneium Mainnet at `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`. CI confirms executable runtime bytecode matches the current build after removing Solidity metadata; full runtime metadata differs. The wallet path has completed one user-approved Story registration, Contribution registration, and Creator decision sequence on Mainnet. FANOVA's read-only evidence-bundle verifier returned `VERIFIED` after recomputing hashes and checking contract storage and transaction receipts/events. This is a project-verifier result, not a third-party audit or certification. Transaction details are recorded in `docs/DEMO_AND_EVIDENCE.md`.
+**Status (2026-12-07):** the multi-user Next.js platform, PostgreSQL/Drizzle persistence, Better Auth accounts, creator/contributor workflows, wallet linking/unlinking, and public proof-detail pages are implemented locally and pass isolated CI. Provider-neutral Docker packaging is being added in PR #59; no production host/provider or production database is selected. Production email delivery, external object storage, production-persisted anchors, clean-browser deployment verification, and independent security review remain open. The provenance contract is deployed on Soneium Mainnet at `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`. The wallet path has completed one user-approved Story registration, Contribution registration, and Creator decision sequence on Mainnet. FANOVA's read-only evidence-bundle verifier returned `VERIFIED` for the recorded export. This is a project-verifier result, not a third-party audit or certification. Transaction details are recorded in `docs/DEMO_AND_EVIDENCE.md`.
 
-## System shape
+## Current system shape
+
 ```text
 Creator / Fan Browser
+  public Discover + work + proof pages
+  authenticated creator/contributor workspaces
         |
         v
-Web UI: story setup, contribution submission, review
+Next.js App Router — apps/platform
+  Better Auth sessions + server authorization
+  Zod validation + domain transitions
         |
-        v
-Domain rules + validation
-  - permission acknowledgement
-  - exact source-version linkage
-  - creator authorization
-  - approval state transitions
+        +----> PostgreSQL / Drizzle
+        |        accounts, roles, profiles, works,
+        |        versions, contributions, decisions,
+        |        provenance intents and audit records
         |
-        +----> Offchain content / metadata storage
+        +----> Resend HTTP adapter (production configuration required)
         |
-        +----> Soneium Mainnet adapter (chain ID 1868)
+        +----> Browser wallet / SIWE linking
+                    |
+                    v
+             Soneium Mainnet adapter
+             (user-initiated writes only)
                     |
                     v
              Minimal provenance contract
@@ -27,14 +34,19 @@ Domain rules + validation
              Mainnet explorer / transaction evidence
 ```
 
-## Proposed implementation
-- TypeScript web app with a small, accessible component surface.
-- Shared domain types and validation separated from UI.
-- Solidity contracts tested locally with Foundry and established libraries where appropriate.
-- Mainnet adapter checks chain ID and distinguishes disconnected/local/mainnet states.
-- Minato is optional for isolated pre-deployment checks, not the default target or required milestone.
-- Story bodies stay offchain. Onchain data is limited to hashes/identifiers, authorization and decision events, and non-sensitive references.\n- Before designing a custom provenance registry, verify the actual availability, interfaces, and licensing model of Soneium's IP Registry/IP Graph architecture and ERC-8432. As of 2026-10-29, ERC-8432 is a draft; Soneium says it intends to support it, and the linked reference implementation is explicitly unaudited and not production-ready. No deployed production-ready implementation has been verified in this project. Prefer interoperating with shared infrastructure where practical; do not duplicate registry functionality without a documented gap.
-- No AI generation in the first vertical slice.
+`apps/web` remains a separate dependency-light browser/ABI/evidence-verifier harness and E2E driver. It is not the production multi-user web app.
+
+## Current implementation (LOCAL)
+
+- Next.js App Router, React, and TypeScript in `apps/platform/`.
+- Better Auth email/password accounts, verification, password recovery, sessions, and server-side role/ownership authorization.
+- PostgreSQL through Drizzle ORM and checked-in SQL migrations.
+- Public Discover/work/creator/proof pages plus authenticated Creator Studio and contributor dashboards.
+- SIWE wallet linking/unlinking is separate from application-account identity; onchain writes remain user-initiated through the browser wallet.
+- Resend HTTP adapter is implemented but requires a real sending-only key and verified sender domain; CI does not send email.
+- The provider-neutral Docker build/Compose path is being validated in PR #59. No production provider or deployment is selected.
+- No external object-storage provider is configured. Do not treat container-local files or writable layers as durable media storage.
+- Story bodies and contribution text are stored offchain in PostgreSQL. Personal data and full content are not written to the provenance contract.
 
 ## Domain entities
 - `Story`: stable ID, creator identity/address, source version, content reference/hash, permission text/version, status.
@@ -77,9 +89,9 @@ Mainnet is the target, but deployment is not automatic. Before requesting approv
 - Test replay/duplicate IDs and stale source versions.
 - Handle chain mismatch, wallet disconnect, rejected wallet prompt, RPC errors, and failed transactions explicitly.
 
-## Multi-user web architecture target (ADR-017)
+## Multi-user web architecture and security boundaries (ADR-017)
 
-The current `apps/web` implementation is a dependency-light browser prototype. Its localStorage state and simulated role switch are not production identity or persistence. The target architecture adds a server-side application boundary:
+The original `apps/web` implementation remains a dependency-light browser prototype and evidence harness; its localStorage state and simulated role switch are not production identity or persistence. The primary multi-user application is `apps/platform`, which implements the server-side boundary below:
 
 ```text
 Public browser pages / authenticated workspaces
@@ -114,8 +126,8 @@ Public browser pages / authenticated workspaces
 - Database migrations and access policies are version-controlled and reproducible.
 - The local prototype remains available for isolated domain tests, but localStorage is not production persistence.
 
-### Stack selection gate
-Before implementation, inspect the current hosting/deployment path and compare a maintained managed authentication + Postgres service against a self-hosted backend. The decision must account for free-tier limits, data retention/pausing, backups, email delivery, storage limits, secret management, region/privacy requirements, and migration portability. Do not put a production database on the existing resource-constrained bot/VPS host without a separate capacity and isolation review. Record the selected stack in a new ADR before credentials or deployment changes.
+### Production hosting selection gate
+Before production deployment, compare managed hosting/PostgreSQL with self-managed Docker hosting. The decision must account for current free-tier limits, data retention/pausing, backups, email delivery, storage limits, secret management, region/privacy requirements, migration portability, and operating cost. Do not put a production database on the existing resource-constrained bot/VPS host without a separate capacity and isolation review. No provider, region, paid plan, production database, or host has been selected.
 
 ### Migration approach
 Do not rewrite the provenance contract or discard the current domain logic. Extract/reuse its domain validation and onchain adapter behind server-backed work/contribution records. Replace the simulated role switch with authenticated roles, then migrate the public pages and workspaces incrementally. Keep the old local demo isolated until the server-backed flow passes the product acceptance criteria.
