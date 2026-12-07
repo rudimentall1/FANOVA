@@ -1,3 +1,5 @@
+const CANONICAL_PROVENANCE_CONTRACT = "0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880";
+
 const RESERVED_HOSTS = new Set([
   "example.com",
   "example.net",
@@ -77,6 +79,23 @@ export function validateProductionEnvironment(
       errors.push("DATABASE_URL must include a PostgreSQL host, username, and password.");
     }
 
+    let decodedDatabasePassword;
+    try {
+      decodedDatabasePassword = decodeURIComponent(databaseUrl.password);
+    } catch {
+      errors.push("DATABASE_URL password must use valid URL encoding.");
+    }
+    if (
+      !ciFixturesAllowed &&
+      decodedDatabasePassword !== undefined &&
+      (
+        decodedDatabasePassword.length < 32 ||
+        /(placeholder|replace-with|change-me|build-only|ci-only|example|dev_only|password)/i.test(decodedDatabasePassword)
+      )
+    ) {
+      errors.push("DATABASE_URL password must contain at least 32 characters and must not contain a placeholder value.");
+    }
+
     const dbHost = databaseUrl.hostname.toLowerCase();
     if (
       ["localhost", "127.0.0.1", "::1", "[::1]"].includes(dbHost) &&
@@ -117,8 +136,11 @@ export function validateProductionEnvironment(
     errors.push("FANOVA_SIWE_DOMAIN must match the BETTER_AUTH_URL hostname.");
   }
 
-  if (!/^0x[a-fA-F0-9]{40}$/.test(env.FANOVA_PROVENANCE_CONTRACT ?? "")) {
+  const provenanceContract = env.FANOVA_PROVENANCE_CONTRACT ?? "";
+  if (!/^0x[a-fA-F0-9]{40}$/.test(provenanceContract)) {
     errors.push("FANOVA_PROVENANCE_CONTRACT must be a 20-byte EVM address.");
+  } else if (provenanceContract.toLowerCase() !== CANONICAL_PROVENANCE_CONTRACT.toLowerCase()) {
+    errors.push("FANOVA_PROVENANCE_CONTRACT must match the deployed FANOVA Soneium contract address.");
   }
 
   if (env.FANOVA_EMAIL_PROVIDER?.trim().toLowerCase() !== "resend") {
