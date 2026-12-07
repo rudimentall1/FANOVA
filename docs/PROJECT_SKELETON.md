@@ -97,7 +97,7 @@ The original single-creator vertical slice remains the core workflow, but it is 
 
 The full site map, data model, security controls, user journeys, and MVP acceptance criteria are defined in [WEB_PRODUCT_SPEC.md](WEB_PRODUCT_SPEC.md). That specification is canonical for web product scope and supersedes the earlier assumption that the final MVP is only a one-story local browser prototype.
 
-The expansion does not authorize a broad social network, comments, messaging, payments, royalties, token, NFT marketplace, DAO, AI generation, multi-chain support, contract changes, or Mainnet transactions. The local browser prototype remains a development fallback until server-backed persistence and account authorization are implemented.
+The expansion does not authorize a broad social network, comments, messaging, payments, royalties, token, NFT marketplace, DAO, AI generation, multi-chain support, contract changes, or Mainnet transactions. The server-backed multi-user platform is the primary local implementation. The original browser prototype remains a separate fallback/reference and is not the target production product. Production deployment and operational acceptance are still open.
 
 **Final demo gate:** do not record the final demo until the multi-user MVP acceptance criteria in WEB_PRODUCT_SPEC.md pass, including cross-account authorization tests and a full contributor-to-creator-to-provenance journey.
 

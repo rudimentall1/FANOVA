@@ -1,6 +1,6 @@
 # FANOVA Web Product Specification
 
-**Status:** Accepted product direction; multi-user application implementation in progress  
+**Status:** Accepted product direction; core multi-user application implemented locally; production acceptance remains open  
 **Target:** Sony Onchain Entertainment Incubation Program
 
 ## 1. Product direction
@@ -202,9 +202,10 @@ Not part of the first multi-user MVP:
 
 - **MAINNET:** provenance contract is deployed on Soneium Mainnet.
 - **MAINNET:** one user-approved story registration, contribution registration, and creator decision sequence exists; test content was placeholder text.
-- **LOCAL:** current browser prototype implements the workflow using local browser storage and simulated display labels.
-- **INDEPENDENTLY REPRODUCED (single RPC):** the exported evidence bundle was checked against contract storage, receipts, and event history through the recorded snapshot. This is not a third-party audit.
-- **PLANNED:** server-backed accounts, profiles, roles, database, catalogue, Creator Studio, contributor dashboard, and public provenance pages.
-- **NOT IMPLEMENTED:** production authentication, server-side persistence, legal IP ownership verification, enforceable licensing, payments, rewards, or a creator marketplace.
+- **LOCAL:** the separate browser prototype implements the original workflow using local browser storage and simulated display labels; it is not the multi-user platform.
+- **LOCAL:** the server-backed multi-user application implements accounts, role-based authorization, PostgreSQL persistence, public catalogue/work pages, Creator Studio, contributor dashboards, creator profiles, permission-based discovery, wallet linking/unlinking, and authenticated provenance intent/public-proof flows. Isolated PostgreSQL + Chromium CI covers multi-account workflows, application-process restart, PostgreSQL-container restart, and logical backup/restore. These are CI results, not production deployment evidence.
+- **MAINNET:** the deployed provenance contract and one user-approved Story → Contribution → Creator Decision sequence are recorded in [Demo and Evidence](./DEMO_AND_EVIDENCE.md); the bundle verifier result is project-run evidence, not independent certification.
+- **OPEN:** production hosting/database operations, production email credentials and live delivery, clean-browser journey against a deployed service, real production-persisted anchor read-back, and independent outsider/security review.
+- **NOT IMPLEMENTED:** legal IP ownership verification, enforceable legal licensing, payments, rewards, and a creator marketplace.
 
 This specification expands the product experience while preserving the core: creator-controlled participation and verifiable provenance. It does not authorize contract changes, Mainnet transactions, or speculative commercial features.
