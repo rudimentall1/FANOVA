@@ -272,7 +272,7 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     assert.equal(storyProofResponse?.status(), 200, "a published Story provenance record must have a public proof detail page");
     await creatorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
     await creatorPage.getByText("MAINNET · VERIFIED").waitFor();
-    await creatorPage.getByText("StoryVersionRegistered").waitFor();
+    await creatorPage.getByText("StoryVersionRegistered").first().waitFor();
     await creatorPage.getByRole("link", { name: "Verify transaction on Blockscout" }).waitFor();
 
     // A separate reader signs up, verifies email, and returns directly to the contribution form.
@@ -486,7 +486,7 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     assert.equal(publicContributionProof?.status(), 200, "approved public contribution provenance must become readable");
     await contributorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
     await contributorPage.getByText("MAINNET · VERIFIED").waitFor();
-    await contributorPage.getByText("ContributionRegistered").waitFor();
+    await contributorPage.getByText("ContributionRegistered").first().waitFor();
 
     // Creator decision intent replay remains available after the creator unlinks.
     const decisionIntentKey = "123e4567-e89b-42d3-a456-426614174003";
