@@ -7,7 +7,7 @@ This guide describes the portable Docker path for `apps/platform`. It does not p
 ## Container layout
 
 - `Dockerfile` has three useful targets:
-  - `runner`: Next.js standalone server, production-traced dependencies only, non-root runtime user, and an HTTP readiness healthcheck.
+  - `runner`: Next.js standalone server, production-traced dependencies only, non-root runtime user, strict configuration preflight before server startup, and an HTTP readiness healthcheck.
   - `migrate`: one-shot Drizzle migration runner with the CLI installed, executed as the base image's non-root `node` user. It is separate from the runtime image.
   - `builder` / `deps`: internal build stages.
 - `docker-compose.production.yml` defines PostgreSQL, a one-shot migration service (profile `migrate`), and the application.
@@ -37,6 +37,10 @@ Set the generated values in `POSTGRES_PASSWORD` and `BETTER_AUTH_SECRET`, then c
 
 The example values are placeholders. A placeholder key or example sender domain is not a working production configuration.
 
+Before the server starts, the runtime runs `scripts/production-preflight.mjs`. It rejects missing or malformed production values, loopback database URLs, reserved example hosts, placeholder secrets/keys, mismatched SIWE/auth origins, and invalid contract addresses. The CI-only fixture override requires both the explicit `--allow-ci-fixtures` flag and `GITHUB_ACTIONS=true`; the production Compose file does not set either value. Do not set `GITHUB_ACTIONS` in a production environment.
+
+The preflight is syntactic/configuration validation only. It does not verify DNS, Resend key validity, sender-domain verification, email delivery, database connectivity, backups, or legal compliance. The app health endpoint separately checks database connectivity and presence of email configuration.
+
 ## Build and start
 
 Run from `apps/platform/`:
@@ -50,7 +54,7 @@ docker compose --env-file .env.production -f docker-compose.production.yml up -d
 docker compose --env-file .env.production -f docker-compose.production.yml ps
 ```
 
-The migration command is explicit and must complete successfully before starting the application. Re-run it for each release that contains new committed Drizzle migrations. Do not start the app against an unmigrated database.
+The migration command is explicit and must complete successfully before starting the application. Re-run it for each release that contains new committed Drizzle migrations. Do not start the app against an unmigrated database. To validate environment syntax without starting the web server, run `docker compose --env-file .env.production -f docker-compose.production.yml run --rm app node scripts/production-preflight.mjs`.
 
 A reverse proxy on the same host should forward HTTPS traffic to `127.0.0.1:3000` (or the configured `PORT`). Configure TLS, request limits, logs, and firewall rules at that proxy/host layer.
 
@@ -82,6 +86,6 @@ These are manual commands, not a backup service. The repository does not yet con
 - No hosting provider, region, production server, production database, DNS record, or paid resource is selected or created.
 - No production credentials or sender domain are configured.
 - The application has no configured external object-storage provider. Do not assume container-local files or the writable layer are durable media storage.
-- The Docker CI gate builds both image targets, validates Compose interpolation, executes the migration image against an ephemeral PostgreSQL service, and starts the standalone app image with placeholder email configuration. Full PR workflow [CI #597](https://github.com/rudimentall1/FANOVA/actions/runs/47768135802) passed these checks plus the existing multi-account browser E2E, app/PostgreSQL restart, and logical backup/restore; the migration target runs as the non-root `node` user. It is LOCAL CI evidence only.
+- The Docker CI gate builds both image targets, validates Compose interpolation, executes the migration image against an ephemeral PostgreSQL service, verifies strict preflight rejects CI placeholders, and starts the standalone app in explicit GitHub Actions fixture mode. Full PR workflow [CI #597](https://github.com/rudimentall1/FANOVA/actions/runs/47768135802) passed the container checks plus the existing multi-account browser E2E, app/PostgreSQL restart, and logical backup/restore. PR #61 full workflow [CI #611](https://github.com/rudimentall1/FANOVA/actions/runs/47770820271) also passed the strict preflight rejection, explicit CI fixture startup, and all existing platform checks. PR #61 adds the startup preflight and its tests; full workflow [CI #611](https://github.com/rudimentall1/FANOVA/actions/runs/47770820271) passed. All container checks are LOCAL CI evidence only.
 - Production acceptance still requires provider/region selection, secrets and verified email setup, external HTTPS/reverse proxy, persistence and backup policy, a clean-browser user journey, read-only verification of production-persisted anchors, and independent security review.
 - No Mainnet write or production database write is part of this deployment packaging work.

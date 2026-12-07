@@ -185,6 +185,35 @@ jobs:
           docker run --rm --network host \
             -e DATABASE_URL=postgres://fanova:fanova_dev_only@127.0.0.1:5432/fanova \
             fanova-platform-migrate:ci
+      - name: Verify production preflight rejects CI placeholders
+        working-directory: apps/platform
+        run: |
+          set +e
+          timeout 20s docker run --network host --name fanova-preflight-reject-ci \
+            -e NODE_ENV=production \
+            -e DATABASE_URL=postgres://fanova:fanova_dev_only@127.0.0.1:5432/fanova \
+            -e BETTER_AUTH_SECRET=ci-only-secret-with-at-least-32-characters \
+            -e BETTER_AUTH_URL=https://fanova.example.com \
+            -e FANOVA_SIWE_DOMAIN=fanova.example.com \
+            -e FANOVA_SIWE_URI=https://fanova.example.com \
+            -e FANOVA_PROVENANCE_CONTRACT=0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880 \
+            -e FANOVA_EMAIL_PROVIDER=resend \
+            -e RESEND_API_KEY=re_ci_only_placeholder \
+            -e FANOVA_EMAIL_FROM='FANOVA <no-reply@example.com>' \
+            fanova-platform:ci
+          status=$?
+          logs="$(docker logs fanova-preflight-reject-ci 2>&1 || true)"
+          echo "$logs"
+          docker rm --force fanova-preflight-reject-ci >/dev/null 2>&1 || true
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "Expected strict production preflight to exit 1, got $status." >&2
+            exit 1
+          fi
+          if ! printf '%s' "$logs" | grep -q "production configuration preflight failed"; then
+            echo "Container exited 1 without the expected preflight rejection message." >&2
+            exit 1
+          fi
       - name: Smoke test standalone production container
         working-directory: apps/platform
         run: |
@@ -201,7 +230,8 @@ jobs:
             -e FANOVA_EMAIL_PROVIDER=resend \
             -e RESEND_API_KEY=re_ci_only_placeholder \
             -e FANOVA_EMAIL_FROM='FANOVA <no-reply@example.com>' \
-            fanova-platform:ci
+            -e GITHUB_ACTIONS=true \
+            fanova-platform:ci sh -c "node scripts/production-preflight.mjs --allow-ci-fixtures && exec node server.js"
           cleanup() {
             docker logs fanova-platform-container-ci || true
             docker rm --force fanova-platform-container-ci >/dev/null 2>&1 || true
