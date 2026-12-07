@@ -17,7 +17,7 @@ const e2eContributorSigner = "0x2222222222222222222222222222222222222222";
 
 function bootstrapProvenance(mode, ...args) {
   const output = execFileSync("node", [provenanceBootstrap, mode, ...args], { cwd: platformDir, env: process.env, encoding: "utf8", stdio: "pipe" });
-  return JSON.parse(output.trim().split("\\n").at(-1));
+  return JSON.parse(output.trim().split(/\r?\n/).at(-1));
 }
 
 function readLog() {
@@ -479,6 +479,13 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
       `creator selected public visibility but persisted record is not public: ${JSON.stringify(approvedRecord)}`
     );
 
+
+
+    const publicContributionProof = await contributorPage.goto(`${baseUrl}/proof/${contributionIntent.body.anchor.id}`);
+    assert.equal(publicContributionProof?.status(), 200, "approved public contribution provenance must become readable");
+    await contributorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
+    await contributorPage.getByText("MAINNET · VERIFIED").waitFor();
+    await contributorPage.getByText("ContributionRegistered").waitFor();
 
     // Creator decision intent replay remains available after the creator unlinks.
     const decisionIntentKey = "123e4567-e89b-42d3-a456-426614174003";
