@@ -111,3 +111,12 @@ This is an implementation stack decision, not evidence that authentication, pers
 - The Compose example keeps PostgreSQL on the private Compose network with a named volume, binds the app only to host loopback for a reverse proxy, and requires explicit production email/auth/database configuration.
 - Full PR workflow [CI #597](https://github.com/rudimentall1/FANOVA/actions/runs/47768135802) passed on exact current code head `914a6a953948b0702d9f32d4adfb90063296cb67`: GitHub Actions built both image targets, validated Compose, executed the non-root migration image against disposable PostgreSQL, and smoke-tested standalone runtime health. This is LOCAL CI evidence only; it does not deploy to a host or prove production operations.
 - No hosting provider, region, paid plan, DNS record, production database, email credential, or external object-storage provider is selected. Production backup scheduling/retention, encryption, PITR, clean-browser deployment verification, and independent security review remain open.
+
+
+## Production configuration preflight — 2026-12-07
+
+- PR #61 adds a dependency-free production environment validator and runs it before the standalone Next.js server starts.
+- It checks PostgreSQL URL shape/non-loopback host, Better Auth secret length and placeholder markers, HTTPS auth/SIWE origin consistency, SIWE hostname, provenance contract address format, Resend configuration/sender syntax, and port range.
+- The CI fixture override is accepted only with an explicit flag and `GITHUB_ACTIONS=true`; production Compose does not set either. Tests verify the strict validator rejects the CI placeholder configuration.
+- It does not verify DNS, Resend key validity, sender-domain verification, live email delivery, database connectivity, backups, or legal compliance. The existing health route separately checks DB reachability and email configuration presence.
+- Validation is pending PR #61 full CI. This is a startup misconfiguration guard, not a production deployment or independent security audit.
