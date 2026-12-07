@@ -13,7 +13,7 @@
 
 ## Current multi-user demo fixture — LOCAL
 
-The repeatable original-content walkthrough for `apps/platform` is documented in [DEMO_SCENARIO.md](./DEMO_SCENARIO.md). It uses separate authenticated local admin, creator, and contributor accounts, administrator-reviewed creator access, versioned permission acknowledgement, creator approval, and explicit public visibility. The fixture is fictional and local-only; it is not a real creator permission, pilot, user traction, or Mainnet evidence. Do not connect a wallet or send transactions for this scenario.
+The planned repeatable original-content walkthrough for `apps/platform` is documented in [DEMO_SCENARIO.md](./DEMO_SCENARIO.md). It is designed to use separate authenticated local admin, creator, and contributor accounts, administrator-reviewed creator access, versioned permission acknowledgement, creator approval, and explicit public visibility. The walkthrough has not yet been executed or recorded. The fixture is fictional and local-only; it is not a real creator permission, pilot, user traction, or Mainnet evidence. Do not connect a wallet or send transactions for this scenario.
 
 The legacy `apps/web` role-switch demo instructions are not the current multi-user product walkthrough. Use [DEMO_WALKTHROUGH.md](./DEMO_WALKTHROUGH.md) for recording steps.
 
