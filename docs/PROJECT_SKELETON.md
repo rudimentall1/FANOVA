@@ -77,7 +77,7 @@ Maintain a token concept only if the actual application requirement and creator/
 
 **Future direction, not current functionality:** creative campaigns, structured derivative licensing, commercial use, and contributor revenue participation under explicit terms and a real payment mechanism. These capabilities require separate product, legal, and technical decisions.
 
-FANOVA does not currently provide legal IP ownership verification, enforceable licensing, authenticated multi-user accounts, server-backed persistence, token issuance, or revenue distribution. A display name is not proof of wallet identity; the onchain contributor/reviewer addresses are the authoritative identities for contract actions.
+FANOVA does not provide legal IP ownership verification, enforceable licensing, token issuance, or revenue distribution. The multi-user account and PostgreSQL persistence foundation is implemented locally in `apps/platform` and covered by isolated CI; it has not been deployed to production, and live production email, external object storage, production-persisted anchors, and independent security review remain open. A display name is not proof of wallet identity; the onchain contributor/reviewer addresses are the authoritative identities for contract actions.
 
 ## 11. Change control
 Change this baseline only when a concrete requirement/blocker is identified, the trade-off is recorded in `docs/DECISIONS.md`, related architecture/roadmap text is updated, and the user explicitly approves.

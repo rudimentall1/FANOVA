@@ -165,6 +165,67 @@ jobs:
           BETTER_AUTH_URL: http://localhost:3000
           FANOVA_PROVENANCE_CONTRACT: "0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880"
 
+      - name: Build and validate production container targets
+        working-directory: apps/platform
+        run: |
+          docker build --target runner -t fanova-platform:ci .
+          docker build --target migrate -t fanova-platform-migrate:ci .
+          POSTGRES_PASSWORD=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+          BETTER_AUTH_SECRET=ci-only-secret-with-at-least-32-characters \
+          BETTER_AUTH_URL=https://fanova.example.com \
+          FANOVA_SIWE_DOMAIN=fanova.example.com \
+          FANOVA_SIWE_URI=https://fanova.example.com \
+          FANOVA_EMAIL_PROVIDER=resend \
+          RESEND_API_KEY=re_ci_only_placeholder \
+          FANOVA_EMAIL_FROM='FANOVA <no-reply@example.com>' \
+          docker compose -f docker-compose.production.yml config --quiet
+      - name: Smoke test production migration container
+        working-directory: apps/platform
+        run: |
+          docker run --rm --network host \
+            -e DATABASE_URL=postgres://fanova:fanova_dev_only@127.0.0.1:5432/fanova \
+            fanova-platform-migrate:ci
+      - name: Smoke test standalone production container
+        working-directory: apps/platform
+        run: |
+          docker run --detach --network host --name fanova-platform-container-ci \
+            -e NODE_ENV=production \
+            -e PORT=3000 \
+            -e HOSTNAME=0.0.0.0 \
+            -e DATABASE_URL=postgres://fanova:fanova_dev_only@127.0.0.1:5432/fanova \
+            -e BETTER_AUTH_SECRET=ci-only-secret-with-at-least-32-characters \
+            -e BETTER_AUTH_URL=https://fanova.example.com \
+            -e FANOVA_SIWE_DOMAIN=fanova.example.com \
+            -e FANOVA_SIWE_URI=https://fanova.example.com \
+            -e FANOVA_PROVENANCE_CONTRACT=0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880 \
+            -e FANOVA_EMAIL_PROVIDER=resend \
+            -e RESEND_API_KEY=re_ci_only_placeholder \
+            -e FANOVA_EMAIL_FROM='FANOVA <no-reply@example.com>' \
+            fanova-platform:ci
+          cleanup() {
+            docker logs fanova-platform-container-ci || true
+            docker rm --force fanova-platform-container-ci >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 60); do
+            response="$(curl --connect-timeout 2 --max-time 5 --fail --silent http://127.0.0.1:3000/api/health || true)"
+            if [ -n "$response" ]; then
+              echo "$response"
+              node -e 'const value=JSON.parse(process.argv[1]); if (value.status !== "ok" || value.database !== "ok" || value.email !== "resend") process.exit(1)' "$response"
+              exit 0
+            fi
+            running="$(docker inspect --format '{{.State.Running}}' fanova-platform-container-ci 2>/dev/null || echo false)"
+            if [ "$running" != "true" ]; then
+              echo "Standalone production container exited before health became ready."
+              docker logs fanova-platform-container-ci || true
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Standalone production container did not become healthy."
+          docker logs fanova-platform-container-ci || true
+          exit 1
+
       - name: Start platform development server for end-to-end tests
         working-directory: apps/platform
         run: |

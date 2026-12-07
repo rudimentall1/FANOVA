@@ -6,7 +6,7 @@
 
 ## Decision
 
-Build the multi-user application as a separate TypeScript application under `apps/platform/`. Keep the existing dependency-light browser prototype in `apps/web/` unchanged until the server-backed journey passes acceptance tests.
+Build the multi-user application as a separate TypeScript application under `apps/platform/`. Keep `apps/web/` as a separate dependency-light browser/ABI/evidence-verifier harness and E2E driver; `apps/platform/` is the primary multi-user product application.
 
 | Layer | Selection | Reason |
 |---|---|---|
@@ -40,14 +40,14 @@ Build the multi-user application as a separate TypeScript application under `app
 
 ## Implementation sequence
 
-1. Add the isolated `apps/platform` application and local PostgreSQL development environment.
-2. Add migrations and the minimal account/profile/role schema.
-3. Integrate Better Auth with email verification and a development-only mail sink.
-4. Add server-side authorization helpers and cross-account tests before exposing work CRUD.
-5. Implement public work discovery and creator publishing.
-6. Implement contributor submissions, creator review, stale-version lifecycle, and audit events.
-7. Add storage adapter and wallet-link challenge only when their user journeys are reached.
-8. Select production hosting only after the local acceptance path and provider comparison are complete.
+1. [x] Add the isolated `apps/platform` application and local PostgreSQL development environment.
+2. [x] Add migrations and the account/profile/role schema.
+3. [x] Integrate Better Auth with email verification, password recovery, and a development-only mail sink plus optional Resend HTTP adapter.
+4. [x] Add server-side authorization helpers and cross-account tests.
+5. [x] Implement public work discovery, creator publishing, public creator profiles, and permission filters.
+6. [x] Implement contributor submissions, creator review, stale-version lifecycle, audit events, wallet linking/unlinking, and public provenance proof pages.
+7. [x] Add the wallet-link challenge flow. External object storage remains unselected because the current MVP stores text content in PostgreSQL and has no durable media-upload requirement.
+8. [ ] Select production hosting only after provider comparison; configure production database, verified email sender, backups, retention, and monitoring.
 
 ## Consequences and limitations
 
@@ -102,4 +102,12 @@ This is an implementation stack decision, not evidence that authentication, pers
 - The December 7 PR workflow failed its browser-test dependency audit because the pinned `ethers@6.17.0` lockfile resolved transitive `ws@8.21.0`, which is affected by GitHub-reviewed advisory GHSA-37g9-w4hg-h9qr / CVE-2026-140009.
 - Both `apps/web` and `apps/platform` now declare an npm override to `ws@8.23.1`; both lockfiles resolve the `ethers` and `viem` dependency edges, respectively, and the installed `node_modules/ws` package to `8.23.1` with the registry tarball integrity recorded.
 - The `apps/web` override covers the browser/ABI test package (`ethers@6.17.0`). The `apps/platform` override covers the production dependency graph (`viem@2.58.4`). The latter is a production dependency remediation, not merely a test-only change.
-- Acceptance remains pending until CI confirms both `npm ci` runs, both npm audit reports (no high/critical findings), existing ABI/browser tests, and the full platform workflow. A lockfile edit alone is not proof of a fixed installed tree.
+- Validation passed: PR #57 acceptance [CI #568](https://github.com/rudimentall1/FANOVA/actions/runs/47763141505) and post-merge Main CI [#569](https://github.com/rudimentall1/FANOVA/actions/runs/47763519055) completed successfully. Both dependency graphs reported zero advisories at every severity after `npm ci`; existing ABI/browser tests and the full platform workflow passed.
+
+
+## Provider-neutral container packaging — 2026-12-07
+
+- PR #59 adds Next.js standalone output, a multi-stage `apps/platform/Dockerfile`, non-root `runner` and `migrate` targets, a production Compose example, a secret-free `.env.production.example`, and `docs/DEPLOYMENT.md`.
+- The Compose example keeps PostgreSQL on the private Compose network with a named volume, binds the app only to host loopback for a reverse proxy, and requires explicit production email/auth/database configuration.
+- Full PR workflow [CI #597](https://github.com/rudimentall1/FANOVA/actions/runs/47768135802) passed on exact current code head `914a6a953948b0702d9f32d4adfb90063296cb67`: GitHub Actions built both image targets, validated Compose, executed the non-root migration image against disposable PostgreSQL, and smoke-tested standalone runtime health. This is LOCAL CI evidence only; it does not deploy to a host or prove production operations.
+- No hosting provider, region, paid plan, DNS record, production database, email credential, or external object-storage provider is selected. Production backup scheduling/retention, encryption, PITR, clean-browser deployment verification, and independent security review remain open.
