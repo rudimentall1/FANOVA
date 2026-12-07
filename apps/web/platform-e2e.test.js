@@ -266,6 +266,8 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     // Seed a synthetic, fully bound Story proof in the isolated CI database.
     const seededStoryProof = bootstrapProvenance("seed-story", slug, creatorEmail, e2eCreatorSigner);
     assert.ok(seededStoryProof.anchorId, "the seeded Story anchor must expose its persisted ID to the isolated E2E test");
+    await creatorPage.goto(`${baseUrl}/works/${slug}`);
+    await creatorPage.getByRole("link", { name: "View proof details" }).waitFor();
     const storyProofResponse = await creatorPage.goto(`${baseUrl}/proof/${seededStoryProof.anchorId}`);
     assert.equal(storyProofResponse?.status(), 200, "a published Story provenance record must have a public proof detail page");
     await creatorPage.getByRole("heading", { name: "Provenance proof" }).waitFor();
@@ -499,6 +501,11 @@ test("FANOVA multi-account creator-to-contributor journey", { timeout: 300_000 }
     }, { id: firstId, key: decisionIntentKey, signer: e2eCreatorSigner });
     assert.equal(decisionIntent.status, 200, "creator decision action should already have prepared its single provenance intent");
     assert.equal(decisionIntent.body.anchor.expectedSignerAddress.toLowerCase(), decisionIntent.signer.toLowerCase());
+    const publicDecisionProof = await creatorPage.goto(`${baseUrl}/proof/${decisionIntent.body.anchor.id}`);
+    assert.equal(publicDecisionProof?.status(), 200, "an approved public contribution decision must have a public proof page");
+    await creatorPage.getByText("Creator decision anchor").waitFor();
+    await creatorPage.getByText("LOCAL", { exact: true }).waitFor();
+    await creatorPage.getByText("ContributionDecided").waitFor();
     bootstrapProvenance("unlink-user", creatorEmail);
 
     const replayedDecisionIntent = await creatorPage.evaluate(async ({ id, key, signer }) => {
