@@ -20,8 +20,9 @@ RUN npm run build
 # A separate target runs Drizzle migrations with the CLI installed. It is not
 # included in the smaller application runtime image.
 FROM deps AS migrate
-COPY . .
+COPY --chown=node:node . .
 ENV NODE_ENV=production
+USER node
 CMD ["npm", "run", "db:migrate"]
 
 FROM base AS runner
