@@ -27,10 +27,10 @@ This is a product hypothesis, not validated market demand. No Sony relationship,
 |---|---|---|
 | Creator / authorized IP participant | Publishes source story and rules; makes the final decision | Creator address is recorded in the contract; legal ownership is not verified |
 | Contributor | Submits work linked to a source version and acknowledges displayed rules | Contributor address and contribution hash are recorded onchain |
-| Reader / evaluator | Inspects the story workflow and proof | Can inspect the browser demo, exported evidence, and Soneium transactions |
+| Reader / evaluator | Inspects published work and public proof | Can inspect the repository, historical exported evidence, and Soneium transactions. The current multi-user product has no public demo URL yet. |
 | FANOVA | Presents the creator/contributor workflow and evidence | Current `apps/platform` multi-user product is implemented LOCAL and covered by isolated CI; `apps/web` remains a separate legacy browser prototype; one historical Soneium Mainnet smoke test is recorded |
 
-Display names in the local demo are simulated labels. They are not authenticated identities or cryptographically bound wallet profiles. Contract-recorded addresses are the authoritative identities for onchain actions.
+In the legacy `apps/web` localStorage demo, Creator/Fan display names are simulated labels, not authenticated identities. The current `apps/platform` uses separate authenticated accounts and server-side roles, but account display names are not cryptographically bound to wallets. Contract-recorded addresses remain the authoritative identities for onchain actions.
 
 ## Historical Mainnet provenance vertical slice
 
@@ -38,9 +38,9 @@ Display names in the local demo are simulated labels. They are not authenticated
 2. Contribution registration bound to a story and permission version.
 3. Creator-only final approve/reject decision.
 4. Onchain hashes, addresses, and decision events.
-5. Read-only verification of hashes, storage, receipts, and the complete scanned story event history against the exported evidence bundle.
+5. Read-only verification of included hashes, storage, and transaction receipts/events; the newer full event-history scan reconciles discovered records against the exported bundle.
 
-One user-approved Mainnet sequence completed on 2026-10-30. The original verifier returned `VERIFIED` for the included story, contribution, and decision records. A subsequent implementation adds full event-history scanning from deployment to a fixed verification block and reconciles the discovered records with the export. Unit tests pass CI; live Mainnet validation of this new scan is still pending. Multiple story versions remain partial when the bundle contains only one story snapshot.
+One user-approved Mainnet sequence completed on 2026-10-30. The original verifier returned `VERIFIED` for the included story, contribution, and decision records. A subsequent implementation adds full event-history scanning from deployment to a fixed verification block and reconciles the discovered records with the export. Unit tests pass CI; live Mainnet validation of this new scan against the unchanged exported bundle is still pending. Multiple story versions remain partial when the bundle contains only one story snapshot.
 
 The smoke test used placeholder content. It demonstrates the technical path, not a creator pilot, user traction, or product-market fit.
 
