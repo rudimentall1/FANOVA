@@ -35,6 +35,14 @@ test("rejects a short URL-decoded PostgreSQL password outside CI", () => {
   ));
 });
 
+
+test("accepts a 32-character PostgreSQL password after URL decoding", () => {
+  const env = validEnvironment();
+  const password = `${"a".repeat(30)}@b`;
+  env.DATABASE_URL = `postgres://fanova:${encodeURIComponent(password)}@db:5432/fanova`;
+  assert.deepEqual(validateProductionEnvironment(env), []);
+});
+
 test("rejects a long placeholder PostgreSQL password outside CI", () => {
   const env = validEnvironment();
   env.DATABASE_URL = "postgres://fanova:replace-with-a-long-production-password@db:5432/fanova";
