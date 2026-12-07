@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { isAddress, keccak256, toBytes, type Address } from "viem";
 import { db } from "@/db";
-import { contribution, provenanceAnchor, userProfile, work, workVersion } from "@/db/schema";
+import { contribution, provenanceAnchor, work, workVersion } from "@/db/schema";
 import { PublicAnchorEvidence } from "@/components/provenance/public-anchor-evidence";
 import { deriveContributionIdentity, deriveStoryIdentity } from "@/lib/provenance-intent";
 
@@ -53,26 +53,19 @@ export default async function PublicProvenanceProofPage({
   if (anchor.operationType === "work_version") {
     if (!anchor.workVersionId) notFound();
 
-    // Only the current published version is public. Drafts and superseded
-    // versions are not made addressable through a guessed anchor ID.
+    // A provenance intent can only be created for a published version. Keep its
+    // historical proof public while the parent work remains published.
     const [source] = await db.select({
       workId: work.id,
       workSlug: work.slug,
       workTitle: workVersion.title,
       versionNumber: workVersion.versionNumber,
       sourceHash: workVersion.sourceHash,
-      permissionHash: workVersion.permissionHash,
-      creatorName: userProfile.displayName,
-      creatorHandle: userProfile.handle
+      permissionHash: workVersion.permissionHash
     }).from(workVersion)
       .innerJoin(work, eq(workVersion.workId, work.id))
-      .leftJoin(userProfile, and(
-        eq(work.ownerUserId, userProfile.userId),
-        eq(userProfile.isPublic, true)
-      ))
       .where(and(
         eq(workVersion.id, anchor.workVersionId),
-        eq(work.currentVersionId, workVersion.id),
         eq(work.status, "published")
       ))
       .limit(1);
