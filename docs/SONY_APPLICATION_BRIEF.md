@@ -64,7 +64,7 @@ The application keeps full creative content offchain. The contract stores the mi
 - Isolated multi-account Chromium E2E covers public Story proof, private/pending contribution denial, approved contribution proof, creator-decision proof, and historical Story-version proof.
 - PostgreSQL application restart, container restart, and logical backup/restore are exercised in isolated CI.
 - Provider-neutral Docker runtime and migration images build; the migration image runs as non-root; the standalone app boots against disposable PostgreSQL and passes its health endpoint in CI.
-- Latest application-code main after PR #59: 8b575ca7be0f256a4ecad5e9ea9f01c331df8b80. PR #59 full CI #597 and post-merge Main CI #603 passed. PR #60 added these application-preparation documents in a docs-only merge (`5d69fdbf598469b0d61009b3bdd6d43bd7ba7fc5`); Main CI #605 is running on that documentation merge.
+- Latest application-code main after PR #59: 8b575ca7be0f256a4ecad5e9ea9f01c331df8b80. PR #59 full CI #597 and post-merge Main CI #603 passed. PR #60 added these application-preparation documents in a docs-only merge (`5d69fdbf598469b0d61009b3bdd6d43bd7ba7fc5`); Main CI #605 passed on that documentation merge.
 
 ### NOT YET VERIFIED / NOT CLAIMED
 
