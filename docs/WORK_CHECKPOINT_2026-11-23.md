@@ -4,7 +4,7 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 
 ## Repository state
 
-- Latest `main`: `c8048d07318eee5934290fc54bce063b50030f37` (PR #61 merge). Soneium read-only check [#65](https://github.com/rudimentall1/FANOVA/actions/runs/47780141381) passed. Post-merge Main CI [#613](https://github.com/rudimentall1/FANOVA/actions/runs/47780141425) was running when this checkpoint was prepared; verify its final result before treating the merge as fully green.
+- Latest verified `main`: `c8048d07318eee5934290fc54bce063b50030f37` (PR #61 merge). Post-merge Main CI [#613](https://github.com/rudimentall1/FANOVA/actions/runs/47780141425) and Soneium read-only check [#65](https://github.com/rudimentall1/FANOVA/actions/runs/47780141381) both passed.
 
 - Repository: [rudimentall1/FANOVA](https://github.com/rudimentall1/FANOVA)
 - Main merges since PR #50 include PR [#52 — application-process restart persistence](https://github.com/rudimentall1/FANOVA/pull/52), PR [#53 — updated working checkpoint](https://github.com/rudimentall1/FANOVA/pull/53), PR [#54 — PostgreSQL container restart persistence](https://github.com/rudimentall1/FANOVA/pull/54), PR [#55 — checkpoint update](https://github.com/rudimentall1/FANOVA/pull/55), and PR [#56 — PostgreSQL backup/restore persistence](https://github.com/rudimentall1/FANOVA/pull/56).
@@ -31,7 +31,7 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 - **PR #61** ([strict production startup configuration preflight](https://github.com/rudimentall1/FANOVA/pull/61)) merged as `c8048d07318eee5934290fc54bce063b50030f37`. PR CI #611 passed on implementation head `468567e9564b4ce393682936efe32bc4bc187f7d`; final docs-synchronized head `572d0440c57406d4e88dfbcbce21d4dc22e50b2f) passed CI #612. The checks included 14 Vitest files, 10 Node preflight tests, TypeScript, production build, zero npm advisories, migration image, strict placeholder rejection, explicit CI fixture mode, runtime health, app/PostgreSQL restart, and backup/restore. Manual diff review completed; automated Codex review could not run because the account review usage limit was reached.
 - The production preflight validates configuration syntax only. It does not verify DNS, Resend key validity, sender-domain status, live email delivery, database connectivity, backups, or legal compliance.
 - The official Sony program page states applications run through the end of December 2026, accepts idea-stage applicants with a clear vision and execution plan, requires Soneium support or a clear integration plan, and says token issuance is a plus but not strictly required. It does not publish an exact closing date/time. Do not include confidential/proprietary information.
-- **Documentation audit finding:** Sony application evidence map Q5 incorrectly claimed a deployed browser demo was available. There is currently no public demo URL; the current multi-user walkthrough is local-only. This is corrected in the pending demo-preparation documentation PR.
+- **Documentation audit finding:** Sony application evidence map Q5 incorrectly claimed a deployed browser demo was available. There is currently no public demo URL; the current multi-user walkthrough is local-only. This is corrected in the current demo-preparation documentation update.
 - **Legacy demo finding:** old PR #4's fictional scenario used the `apps/web` localStorage role switch. Those instructions do not apply to the current authenticated `apps/platform` product. The story content was adapted into a new current-platform scenario with separate accounts, admin-granted creator access, server-side role checks, permission acknowledgement, creator approval, and explicit public visibility.
 - No production server, database, DNS, email provider, paid resource, contract change, or Mainnet transaction was created or changed.
 
@@ -46,13 +46,11 @@ This is the current handoff snapshot as of 2026-12-07. The filename is retained 
 
 ## Next execution order
 
-1. Confirm post-merge Main CI #613 passes on `c8048d07318eee5934290fc54bce063b50030f37`.
-2. Merge the documentation PR that adapts the fictional scenario to the current multi-user platform and corrects Sony application evidence map Q5.
-3. Record the current multi-user demo using `docs/DEMO_SCENARIO.md` and `docs/DEMO_WALKTHROUGH.md`. Label local workflows LOCAL and the 2026-10-30 transaction sequence as historical MAINNET placeholder-content evidence.
-4. Gather founder-specific Sony application inputs: legal entity/jurisdiction, team background, target community, actual user interviews/metrics, market/competitor research, and token stance. Do not infer these from public IP or test accounts.
-5. Compare hosting provider/region, production PostgreSQL, backup/retention, privacy, verified email sender, object storage, monitoring, and total operating cost. No paid resources, DNS records, production DBs, or provider accounts without explicit approval.
-6. After provider, secrets, and domain are approved: deploy, verify live email, run a clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
-7. Arrange independent security review and complete the creator/fan pilot.
+1. Record the current multi-user demo using `docs/DEMO_SCENARIO.md` and `docs/DEMO_WALKTHROUGH.md`. Label local workflows LOCAL and the 2026-10-30 transaction sequence as historical MAINNET placeholder-content evidence.
+2. Gather founder-specific Sony application inputs: legal entity/jurisdiction, team background, target community, actual user interviews/metrics, market/competitor research, and token stance. Do not infer these from public IP or test accounts.
+3. Compare hosting provider/region, production PostgreSQL, backup/retention, privacy, verified email sender, object storage, monitoring, and total operating cost. No paid resources, DNS records, production DBs, or provider accounts without explicit approval.
+4. After provider, secrets, and domain are approved: deploy, verify live email, run a clean-browser journey, and inspect persisted anchors read-only. No Mainnet writes or production DB writes without separate explicit approval.
+5. Arrange independent security review and complete the creator/fan pilot.
 
 ## Key links
 
