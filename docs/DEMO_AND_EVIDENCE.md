@@ -1,5 +1,15 @@
 # Demo and Evidence Protocol
 
+## Current multi-user product status (2026-12-07)
+
+- The original `apps/web` localStorage browser prototype and the current `apps/platform` multi-user product are separate applications. Do not describe the original simulated role-switching labels as authenticated accounts.
+- `apps/platform` now implements Better Auth accounts, server-side role/ownership authorization, PostgreSQL/Drizzle persistence, creator/contributor workflows, versioned permissions, wallet linking/unlinking, and per-record public proof detail pages. These are LOCAL product capabilities covered by isolated CI; the platform has not been deployed to production.
+- PR #58 added the public proof detail route and visibility gates. Full PR CI #586 passed, including E2E for Story proof, private/pending contribution 404, approved contribution proof, creator-decision proof, and historical Story-version proof.
+- PR #59 added provider-neutral Docker packaging. Full PR CI #597 built the non-root runtime and migration targets, ran the migration image, and smoke-tested the standalone app against disposable PostgreSQL. This is LOCAL CI evidence, not production deployment.
+- The 2026-10-30 Mainnet transaction sequence below is separate historical evidence and used placeholder content “Story title”. It is not the current local demo journey, a real creator/fan pilot, or production-persisted evidence.
+- No new Mainnet write was performed for the multi-user platform or Docker packaging work. No independent third-party security audit has been completed.
+
+
 ## Soneium Mainnet workflow evidence (2026-10-30)
 
 **Capability status:** `MAINNET`. One user-approved Story registration, Contribution registration, and Creator decision sequence was executed on Soneium Mainnet. FANOVA's read-only evidence-bundle verifier returned **`VERIFIED`** for the exported JSON bundle.
@@ -48,7 +58,7 @@ The verifier does not request wallet access and does not send transactions. It c
 
 ### Attribution semantics
 
-- Creator and Fan names in the local workspace are simulated profile labels. Role switching is not authentication.
+- In the original `apps/web` localStorage prototype, Creator and Fan names are simulated profile labels and role switching is not authentication. The separate `apps/platform` application uses Better Auth accounts and server-side authorization; it is LOCAL/CI evidence, not production deployment.
 - For confirmed on-chain records, the wallet address in the contract event is the attribution source. The UI displays an address only after the corresponding transaction receipt and expected event have been confirmed.
 - A wallet address proves that the address submitted the transaction. It does not identify a natural person, establish beneficial ownership, or prove legal IP rights.
 
@@ -56,7 +66,7 @@ The verifier does not request wallet access and does not send transactions. It c
 
 Pending contributions are marked STALE when their source version or acknowledged permission version/text no longer matches the current story state. Stale contributions remain visible as historical records and are not offered for creator approval. A new contribution must be submitted against the current version.
 
-**Remaining limitation:** the current browser MVP has no creator-facing source-revision action and does not yet export a complete multi-version content history for on-chain verification. The UI state handling and rejection guard are implemented, but a full version-editing and historical evidence workflow remains open.
+**Historical scope note:** this limitation described the original `apps/web` browser MVP at the time of the 2026-10-30 evidence record. The separate `apps/platform` application now implements versioned work publishing, stale contribution handling, and historical public proof detail pages locally with E2E coverage. Production deployment and verification of real production-persisted anchors remain open.
 
 ### Live evidence-bundle verification (2026-10-30)
 
