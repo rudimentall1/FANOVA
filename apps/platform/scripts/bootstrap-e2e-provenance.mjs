@@ -53,6 +53,7 @@ async function seedStory() {
   if (result.rowCount !== 1) throw new Error("Published E2E Story and creator account were not found.");
   const row = result.rows[0];
   const now = new Date();
+  const anchorId = randomUUID();
   const storyId = storyIdentity(row.work_id, signer);
   const txHash = `0x${"a".repeat(64)}`;
   const expectedHashes = {
@@ -78,7 +79,7 @@ async function seedStory() {
      VALUES ($1, $2, 'work_version', 'mainnet', $3, $4, $5, $6, $7, $8, $9,
              $10, $11, 0, 0, 'StoryVersionRegistered', $12::jsonb, $13, $13, $13, $13)`,
     [
-      randomUUID(), randomUUID(), row.creator_user_id, signer, chainId, contractAddress,
+      anchorId, randomUUID(), row.creator_user_id, signer, chainId, contractAddress,
       row.current_version_id, row.source_hash, row.permission_hash, txHash, blockNumber,
       JSON.stringify({
         checkedAt: now.toISOString(),
