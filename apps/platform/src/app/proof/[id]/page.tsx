@@ -176,6 +176,9 @@ export default async function PublicProvenanceProofPage({
           expectedHashes={context.expectedHashes}
           showDetailsLink={false}
         />
+        <p className="field-note">
+          Expected event: <code>{context.expectedEvent}</code> · Soneium chain ID 1868
+        </p>
         <section className="proof-reference">
           <p className="eyebrow">COMMITTED HASHES</p>
           {Object.entries(context.expectedHashes).map(([name, value]) => (
