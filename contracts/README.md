@@ -4,7 +4,7 @@
 
 - Contract: [`FanovaProvenance`](https://soneium.blockscout.com/address/0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880)
 - Address: `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`
-- Deployment transaction: [`0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff9f9f8f102cf9e34c`](https://soneium.blockscout.com/tx/0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff9f9f8f102cf9e34c)
+- Deployment transaction: [`0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff59ff9f8f102cf9e34c`](https://soneium.blockscout.com/tx/0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff59ff9f8f102cf9e34c)
 - Network: Soneium Mainnet, chain ID `1868`
 - Reproducible build configuration: Solidity `0.8.27`, EVM target `cancun`, optimizer enabled, 200 runs.
 - Bytecode comparison workflow: [latest contract CI](https://github.com/rudimentall1/FANOVA/actions/runs/40918082137).

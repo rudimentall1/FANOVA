@@ -1,149 +1,79 @@
-# FANOVA — Sony Onchain Entertainment Incubation Program brief
+# Sony Onchain Entertainment Incubation Program: application notes
 
-**Status:** internal application-preparation draft; not a submitted application.  
-**Public-safety rule:** this document contains no credentials, private user data, unpublished partner discussions, or confidential/proprietary material. Sony explicitly asks applicants not to include confidential or proprietary information.
+Program page: https://onchain-entertainment.sony.com/en/incubation-program/
 
-Official program page: https://onchain-entertainment.sony.com/en/incubation-program/
+Applications are open until the end of December 2026 (no exact date on the page). The page says idea-stage projects can apply if they have a clear user-experience vision and a plan. Soneium support is required. A token plan helps but isn't mandatory, although "a clear token economy strategy" appears in the selection criteria. Selection doesn't guarantee investment.
 
-## 1. Executive summary
+## What FANOVA is
 
-FANOVA is a creator-and-fan collaboration platform for entertainment communities. It lets creators publish works with explicit participation permissions, lets fans submit contributions against a specific source and permission version, and records creator decisions with verifiable provenance on Soneium.
+A tool for creators who want to accept fan-made derivative work under clear rules. The creator publishes a story with permitted-use rules. A fan acknowledges the rules for a specific version and submits a contribution. The creator approves or rejects it. Any of these steps can be anchored on Soneium from the user's own wallet, and each record gets a public proof page.
 
-The product's core promise is not “blockchain proves copyright ownership.” FANOVA records which wallet submitted a particular provenance transaction, what content/permission hashes were referenced, and what creator decision was recorded. It does not determine legal ownership, grant licenses, or replace legal review.
+FANOVA doesn't decide who owns anything. The chain records which wallet sent which hash and what the creator decided. It doesn't prove copyright or grant a licence.
 
-**One-line pitch:** FANOVA gives entertainment communities a structured way to discover creator work, contribute under clear rules, and inspect verifiable records of attribution and creator decisions.
+## Why it might fit
 
-## 2. Why this fits Sony's program
+- Category: IP/media and creator communities (fan activity, UGC).
+- It's on Soneium already: a contract is deployed on Mainnet and was used for a real test sequence.
+- The wallet transaction is an explicit step the user approves. The app never holds keys and never sends transactions for anyone.
 
-Sony's program is seeking user-first entertainment products at the intersection of entertainment, IP, and onchain technology. Its published categories include IP/media and consumer/social experiences such as fan activities, fan communities, creator communities, and UGC platforms.
+## What exists
 
-FANOVA's fit:
-- **Entertainment and community:** creator-led works, fan contributions, creator review, and community participation.
-- **Soneium:** the provenance contract is deployed on Soneium Mainnet (chain ID 1868); the product uses Soneium as a provenance layer rather than adding a token merely to use blockchain.
-- **User-first workflow:** users interact with creator workspaces, public discovery, contributor dashboards, permission acknowledgement, and public proof pages. The blockchain transaction is an explicit user-approved step.
-- **Execution evidence:** a multi-user platform exists locally, the core journeys and public proof pages pass isolated CI, Docker runtime/migration packaging has a reproducible CI build and smoke test, and strict production startup configuration preflight passes CI.
+| Thing | State |
+|---|---|
+| Multi-user web app (`apps/platform`) | Works locally and in CI. Not deployed. |
+| Contract on Soneium Mainnet | Deployed, 3 test transactions done with placeholder text |
+| Read-only verifier | Works; returned `VERIFIED` on the test bundle (my own tool, no outside check) |
+| Contract tests and static analysis | 20 Foundry tests, Slither in CI. No audit. |
+| Docker packaging | Builds and boots against a throwaway database in CI |
 
-The program accepts idea-stage applicants if they have a clear user-experience vision and execution plan. A live product and existing user base are advantageous, not a stated prerequisite. FANOVA should therefore be presented as an early-stage product implementation: the current multi-user platform is implemented locally and covered by isolated CI, with separate historical Mainnet provenance evidence—not as a production service or a project with established traction.
+Addresses, transactions and limits: [DEMO_AND_EVIDENCE.md](DEMO_AND_EVIDENCE.md).
 
-## 3. Problem
+## What doesn't exist
 
-Fan communities create translations, fan art, adaptations, commentary, and other derivative contributions around entertainment works. In many communities, the practical rules for participation, attribution, source versions, and creator approval are fragmented across posts, chats, documents, and platform-specific moderation tools.
+- Public demo URL or production deployment
+- Real users, creators or pilot
+- Real email delivery (no sender domain configured)
+- Third-party security audit
+- Token
+- Any contact or agreement with Sony
 
-This creates operational friction:
-- contributors may not know which uses are permitted;
-- creators may lose the context of which source or permission version a contribution referenced;
-- approval and rejection decisions can be difficult to trace later;
-- attribution and provenance can be separated from the community workflow.
+## Weak spots
 
-These are product hypotheses to validate with creators and community operators, not a claim that every community has the same problem.
+- Soneium is building its own IP registry (ERC-8432 draft). FANOVA only makes sense as a creator-facing workflow on top of that, and I haven't yet shown that creators want it. See [COMPETITIVE_LANDSCAPE.md](COMPETITIVE_LANDSCAPE.md).
+- One developer.
+- Text-based fan fiction is not the biggest category Sony lists (anime, games, character IP).
+- Business model below is a guess. Nobody has been asked to pay.
 
-## 4. Product and user journey
+## Business model (hypotheses)
 
-1. A creator registers and maintains a public creator profile.
-2. The creator publishes a work with versioned participation permissions.
-3. A fan discovers the work and reads the current rules.
-4. The fan registers, acknowledges the applicable permission version, and submits a contribution such as a translation or fan-art entry.
-5. The creator reviews the contribution and approves or rejects it with optional feedback.
-6. If the creator chooses to anchor the record, the creator's wallet submits the Soneium transaction. FANOVA does not custody keys or submit transactions as the user.
-7. Public proof details expose the relevant event, contract, transaction, block, and content/permission hashes when verification succeeds.
+1. Paid workspaces for creators and community operators: review workflow, version history, permission management.
+2. White-label or API access for IP holders running official fan programs.
+3. Tooling for fan campaigns and collaborations.
 
-The application keeps full creative content offchain. The contract stores the minimal identifiers, hashes, wallet addresses, and decision data required by the existing provenance workflow.
+No pricing or willingness-to-pay data yet.
 
-## 5. What exists today — evidence labels
+## Token
 
-### MAINNET
+None today and the product doesn't need one. If a pilot shows demand, I'd start with non-transferable contribution reputation or roles kept off-chain. A transferable token would need its own case for user value, tokenomics, and legal and security review first. No price or return would be promised.
 
-- Soneium Mainnet, chain ID 1868.
-- Existing FanovaProvenance contract: 0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880.
-- A recorded user-approved Story registration, Contribution registration, and Creator decision sequence exists. The original test content was placeholder text; do not present it as a real creator/fan pilot.
-- The transaction links and the scope/limitations of the project's read-only verifier are documented in Demo and Evidence.
+## 90-day plan
 
-### LOCAL / CI
+1. Days 0–30: deploy to a public URL, set up real email, talk to 5–10 creators, get one to agree to a small pilot with original material.
+2. Days 31–60: run the pilot, fix onboarding and the review flow, measure what happens.
+3. Days 61–90: decide, based on what actually happened, whether to widen to more communities, try the IP-holder angle, or change direction.
 
-- Multi-user Next.js platform with Better Auth accounts, PostgreSQL/Drizzle persistence, creator profiles and workspaces, contributor dashboards, permission-based discovery, wallet linking/unlinking, and per-record public proof pages.
-- Isolated multi-account Chromium E2E covers public Story proof, private/pending contribution denial, approved contribution proof, creator-decision proof, and historical Story-version proof.
-- PostgreSQL application restart, container restart, and logical backup/restore are exercised in isolated CI.
-- Provider-neutral Docker runtime and migration images build; the migration image runs as non-root; the standalone app boots against disposable PostgreSQL and passes its health endpoint in CI.
-- Latest main after PR #61: `c8048d07318eee5934290fc54bce063b50030f37`. Public proof-page PR #58 passed full CI #586 and post-merge Main CI #587; Docker packaging PR #59 passed full CI #597 and post-merge Main CI #603; strict startup preflight PR #61 passed full CI #611 and final docs-synchronized CI #612. Post-merge Main CI #613 and Soneium read-only check #65 passed on the PR #61 merge. These are isolated CI/read-only checks, not production deployment.
+This assumes I can do hosting and domain setup in the first weeks.
 
-### NOT YET VERIFIED / NOT CLAIMED
+## What I'd want from the program
 
-- No public demo URL, production deployment, or production database.
-- No live production email delivery or verified sender domain.
-- An original fictional local demo scenario is prepared in `docs/DEMO_SCENARIO.md`; it is not a real creator permission or pilot. No external creator/fan pilot, validated user metrics, or paying customers are recorded in the repository.
-- No independent third-party security audit.
-- No independent legal verification of IP ownership, copyright clearance, or enforceable consent.
-- No token has been issued.
+- Feedback on where onchain records genuinely improve the experience and where they don't.
+- Introductions to creators or IP holders for a pilot.
+- Help with Soneium integration, including the IP registry if it ships.
+- Marketing and business-development help.
+- Advice on whether a token makes sense here.
 
-## 6. Soneium and onchain design
+## Before sending
 
-FANOVA uses Soneium for narrowly scoped provenance records. Full stories, contribution text, private profiles, email addresses, and passwords remain offchain. A public proof page reports the evidence status and links to the explorer when a real verified transaction exists.
+Contact details, team background, legal status, runway and any Sony contact are not in the repository. Fill them in from real facts; don't leave placeholders and don't guess. The form questions and my current answers are in [APPLICATION_EVIDENCE_MAP.md](APPLICATION_EVIDENCE_MAP.md).
 
-The design intentionally avoids treating a wallet address as a verified natural-person identity. A wallet signature proves control of an address for a challenge; it does not prove legal identity or IP ownership.
-
-No contract change, new Mainnet write, or token issuance is proposed as part of this application-preparation draft.
-
-## 7. Business model hypotheses — not validated
-
-Potential revenue paths to test:
-1. **Creator/community SaaS:** paid workspaces, moderation/review workflows, version history, permission management, and provenance evidence for professional creators and community operators.
-2. **Enterprise / IP-holder tools:** white-label or API integrations for entertainment companies and licensed community programs.
-3. **Campaign and activation services:** tooling for official fan campaigns, creator collaborations, and community contribution programs.
-
-No pricing, willingness-to-pay, conversion, or revenue figures are validated. These are hypotheses, not current revenue.
-
-## 8. Token strategy — exploratory, not committed
-
-FANOVA has no token today, and the core product does not require one.
-
-A future utility concept may be explored only if pilot evidence demonstrates a user need:
-- non-financial contribution reputation or participation status;
-- optional access rights for creator-run community experiences;
-- community governance over creator-defined participation rules.
-
-The first version should prefer offchain points/roles where they solve the problem. Any transferable token, incentives, or governance mechanism would require a separate user-value case, tokenomics, legal/compliance review, and security review. No price, return, or speculative benefit should be promised. This is a research direction, not a launch commitment.
-
-## 9. Proposed 90-day plan — subject to founder confirmation
-
-| Period | Proposed outcome | Evidence |
-|---|---|---|
-| Days 0–30 | Production deployment, live email, independent security review, and first small creator/fan pilot | Deployed clean-browser journey, audit findings, pilot consent and feedback |
-| Days 31–60 | Improve onboarding, permission clarity, creator review, and repeat participation | Activation, contribution completion, approval time, repeat participation |
-| Days 61–90 | Expand to additional communities and test an IP-holder workflow | Pilot expansion, interviews, retention, willingness-to-pay evidence |
-
-This plan assumes a hosting decision, domain/email setup, and founder capacity. It is not a promise or a funded commitment.
-
-## 10. What we would seek from Sony
-
-- Feedback on the user-first entertainment workflow and where onchain provenance genuinely improves the experience.
-- Introductions to suitable creator communities, IP holders, or licensed pilot partners.
-- Soneium integration and technical guidance as the product moves from local CI to production.
-- Business-development and marketing support for reaching creator/fan communities.
-- Guidance on a useful and responsible participation/token strategy, if user research justifies one.
-
-Selection or participation does not guarantee investment.
-
-## 11. Founder inputs required before submission
-
-Do not invent these details. Complete them from confirmed facts:
-- Applicant name, legal entity (if any), country/jurisdiction, and eligibility confirmation.
-- Founder/team names, roles, relevant experience, and time commitment.
-- Public demo URL (currently none) and final demo recording. A local-only multi-user scenario and walkthrough are prepared in `docs/DEMO_SCENARIO.md` and `docs/DEMO_WALKTHROUGH.md`; they are not a recorded public demo.
-- Any real creator/fan interviews, pilot partners, active users, works, contributions, retention, or revenue. If none, state that plainly.
-- Market/competitor research and a defensible initial target segment.
-- Confirmed pricing and go-to-market assumptions, or clearly label them as hypotheses.
-- Whether to include the exploratory token concept or explicitly state no token is planned for the MVP.
-- Confirmation that all demo content is original or explicitly permissioned.
-- Confirmation that the final submission contains no confidential or proprietary information.
-
-## 12. Official program notes to preserve
-
-- Application window: October through the end of December 2026; the public page does not specify an exact closing date/time.
-- Idea-stage applications are accepted with a clear user-experience vision and execution plan; a live product and existing user base are advantageous.
-- Soneium support is required, or a clear plan to integrate with Soneium.
-- A short-/mid-term token plan is a plus but not strictly required; the selection criteria also mention a clear token-economy strategy.
-- The program is open globally subject to local laws, with exclusions stated for Mainland China, Hong Kong, Macau, and OFAC-sanctioned jurisdictions. Confirm applicant/entity eligibility rather than assuming it.
-- Do not include confidential or proprietary information.
-- Selection does not guarantee investment.
-
-Source: https://onchain-entertainment.sony.com/en/incubation-program/
+Eligibility: the page excludes Mainland China, Hong Kong, Macau and OFAC-sanctioned jurisdictions. Check that your situation is covered before applying.

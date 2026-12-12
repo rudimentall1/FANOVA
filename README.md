@@ -1,85 +1,93 @@
 # FANOVA
 
-**Fans don't just follow stories. They help shape them.**
+Fans don't just follow stories, they help shape them.
 
-FANOVA is a creator-controlled collaborative IP product for story-based communities. It gives a creator a workflow to publish an original story and permitted-use rules, receive fan-created derivative contributions, approve or reject them, and preserve a verifiable relationship between the source version, contributor address, and creator decision on Soneium. FANOVA is the product and workflow layer; it does not claim to replace Soneium's IP registry, graph, or licensing infrastructure. Revenue distribution and legal licensing are not implemented or claimed.
+FANOVA lets a creator publish a story with rules for fan contributions, receive derivative work from fans, approve or reject it, and keep a checkable record of who submitted what and what the creator decided. The record lives on Soneium. It's a workflow layer on top of the chain, not a replacement for Soneium's own IP registry, and it doesn't handle licensing or payouts.
 
-## Project status
+## Status
 
-**Stage:** integrated multi-user browser-platform implementation with creator/contributor accounts, versioned publishing and contributions, public creator profiles with privacy controls, permission-based Discover filters, signed Soneium wallet linking/unlinking, and server-backed provenance verification flows. The app is covered by isolated PostgreSQL + Chromium CI, but production hosting/persistence and real production anchor verification remain unproven. [Current work checkpoint](docs/WORK_CHECKPOINT_2026-11-23.md). The deployment is visible on [Blockscout](https://soneium.blockscout.com/address/0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880). Blockscout reports **source code verified (partial match)**. A GitHub Actions comparison using Solidity 0.8.27, Cancun EVM target, optimizer enabled, and 200 runs found that the deployed runtime bytecode and the current repository build have the **same executable bytecode after removing Solidity metadata**. The full runtime bytecode differs in metadata, so Blockscout's partial-match status remains accurate. This is not an independent security audit.
+Early stage, one developer.
 
-Contract address: `0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`
+- `apps/platform` is a multi-user web app (Next.js, PostgreSQL, Drizzle, Better Auth). It has accounts, creator and contributor roles, versioned works with permitted-use rules, a review queue, public creator profiles, Discover with permission filters, wallet linking by signed message, and public proof pages. It runs locally and in CI. **It is not deployed anywhere.**
+- `apps/web` is the first prototype: plain JS, state in localStorage, no real accounts. Kept for the on-chain verifier and old tests.
+- `contracts/` has a small Solidity contract, `FanovaProvenance`, deployed on Soneium Mainnet (chain 1868).
+- Nothing is run in production and there are no real users, no creator pilot and no revenue. There's no token.
 
-Deployment transaction: [`0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff9f9f8f102cf9e34c`](https://soneium.blockscout.com/tx/0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff9f9f8f102cf9e34c)
+What is still open: hosting and a production database, sending real email, a deployed end-to-end run, a pilot with a real creator, an independent security review. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
-### Soneium Mainnet workflow evidence
+## Contract on Soneium Mainnet
 
-On 2026-10-30, three user-approved transactions completed successfully:
+- Address: [`0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880`](https://soneium.blockscout.com/address/0x3A302Cbb8570a76E8e7E1Dc15A763552A3c40880)
+- Deployment tx: [`0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff59ff9f8f102cf9e34c`](https://soneium.blockscout.com/tx/0xb2086bd26326b428f4806e9a93a202631528ec8bffe4ff59ff9f8f102cf9e34c)
 
-| Step | Method | Block | Transaction |
+Blockscout shows "partial match" for the source. The CI job that compiles the repo (Solidity 0.8.27, Cancun, optimizer 200 runs) and compares it to the deployed runtime code finds the same executable bytecode and a different metadata hash. That's what a partial match means here. There's no third-party audit; the contract is covered by 20 Foundry tests and a Slither run in CI.
+
+On 2026-10-30 I ran one full sequence on Mainnet:
+
+| Step | Method | Block | Tx |
 |---|---|---:|---|
-| Story registration | `registerStoryVersion` | `30105304` | [Blockscout](https://soneium.blockscout.com/tx/0xeabf1bbeffee5405c4e8b81586dde14f9bea2154fa798d5d76ce5ab8f2f07f55) |
-| Contribution registration | `registerContribution` | `30105412` | [Blockscout](https://soneium.blockscout.com/tx/0x46d61b5e9cb33bb961ee12623760d59e4f237b0b33389be51fa8bd1b84a1d4df) |
-| Creator decision | `decideContribution` | `30105502` | [Blockscout](https://soneium.blockscout.com/tx/0xf3b026b983f5e7c07a67ed71ff150d6262364cbc3d83cf2be29a2b80c1a1ab98) |
+| Register story | `registerStoryVersion` | 30105304 | [link](https://soneium.blockscout.com/tx/0xeabf1bbeffee5405c4e8b81586dde14f9bea2154fa798d5d76ce5ab8f2f07f55) |
+| Register contribution | `registerContribution` | 30105412 | [link](https://soneium.blockscout.com/tx/0x46d61b5e9cb33bb961ee12623760d59e4f237b0b33389be51fa8bd1b84a1d4df) |
+| Creator decision | `decideContribution` | 30105502 | [link](https://soneium.blockscout.com/tx/0xf3b026b983f5e7c07a67ed71ff150d6262364cbc3d83cf2be29a2b80c1a1ab98) |
 
-The exported evidence bundle was checked with FANOVA's read-only verifier, which returned **`VERIFIED`** after recomputing content hashes and checking contract storage, transaction receipts, and expected events. This is the project's verifier result, not a third-party audit or external certification. The smoke test used placeholder content (`Story title`), so it demonstrates the technical workflow, not a creator pilot or production use. Keep the original exported JSON to reproduce the checks; it contains the offchain content and is not committed to this repository. See [Demo and Evidence](./docs/DEMO_AND_EVIDENCE.md) for full details.
+The content in this test was the placeholder text "Story title", so it shows that the transaction path works, not that anyone used it. My read-only verifier (`apps/web/verify-evidence.js`) recomputes the hashes and checks contract storage, receipts and events, and returned `VERIFIED`. That's my own tool's result, not an outside check. Details and limits: [docs/DEMO_AND_EVIDENCE.md](docs/DEMO_AND_EVIDENCE.md).
 
-No ERC-20 token, production customer deployment, verified user base, or revenue is claimed. The contract records provenance hashes and creator decisions; it does not establish legal IP ownership or licensing.
+## What the chain does and doesn't prove
 
-**Target:** Sony Onchain Entertainment Incubation Program.
+The contract stores hashes, wallet addresses and the creator's decision. Story text, contribution text, emails and profiles stay off-chain. A record shows that a given wallet sent a given hash and that the creator's wallet made a given decision. It doesn't prove who the person is, who owns the copyright, or that anyone gave a licence.
 
-## Non-negotiable scope
+## Running it
 
-The MVP is one complete, inspectable vertical slice:
+Platform (needs Node 22.12+ and Docker for PostgreSQL):
 
-1. Creator publishes an original story and permitted-use rules.
-2. Fan submits a derivative work referencing the source story.
-3. Creator approves or rejects the submission.
-4. The app records provenance and the approval outcome; onchain writes are used only where they add durable, externally verifiable value.
-5. If payment is implemented, a real transaction must demonstrate the declared split. No simulated transaction may be presented as live.
+```
+cd apps/platform
+cp .env.example .env.local     # set BETTER_AUTH_SECRET (32+ random chars)
+docker compose up -d postgres
+npm ci
+npm run db:migrate
+npm run dev
+```
 
-No marketplace sprawl, speculative DAO, invented Sony partnership, unlicensed third-party IP, or premature token launch.
+For local use set `FANOVA_SIWE_DOMAIN=localhost:3000` and `FANOVA_SIWE_URI=http://localhost:3000` in `.env.local`. [apps/platform/README.md](apps/platform/README.md) has the rest (creating the first admin, email, wallet linking). The Docker production setup is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). I haven't re-run these steps on a clean machine for this rewrite; CI does the equivalent.
 
-## Source of truth
+First prototype and verifier:
 
-Before implementation tasks, read [`AGENTS.md`](./AGENTS.md) and [`docs/PROJECT_SKELETON.md`](./docs/PROJECT_SKELETON.md). Then read the relevant architecture, roadmap, and decision records. Do not silently expand scope.
+```
+cd apps/web
+npm ci
+npm test
+npm start    # http://127.0.0.1:4173
+```
 
-## Project documents
+Contract tests (needs Foundry):
 
-- [Product manifesto and positioning](./docs/PRODUCT_MANIFEST.md)
-- [Canonical scope and acceptance criteria](./docs/PROJECT_SKELETON.md)
-- [Architecture and security boundaries](./docs/ARCHITECTURE.md)
-- [Multi-user application stack decision](./docs/STACK_DECISION.md)
-- [Provider-neutral Docker deployment guide](./docs/DEPLOYMENT.md)
-- [Sony application preparation brief](./docs/SONY_APPLICATION_BRIEF.md)
-- [Sony demo walkthrough](./docs/DEMO_WALKTHROUGH.md)
-- [Original multi-user demo scenario](./docs/DEMO_SCENARIO.md)
-- [Roadmap and current gates](./docs/ROADMAP.md)
-- [Sony application evidence map](./docs/APPLICATION_EVIDENCE_MAP.md)
-- [Competitive landscape](./docs/COMPETITIVE_LANDSCAPE.md)
-- [Creator validation and pilot plan](./docs/CREATOR_VALIDATION.md)
-- [Architecture decisions](./docs/DECISIONS.md)
+```
+forge test
+```
 
-## Evidence bundle verification
+CI (`.github/workflows`) runs the unit tests, a Chromium end-to-end test with several accounts against a throwaway PostgreSQL, restart and backup/restore checks, the contract tests with Slither, and read-only checks against Soneium.
 
-The browser includes a read-only verifier for exported FANOVA evidence bundles. It recomputes the story, permission, and contribution hashes; checks the creator-bound story ID; reads matching contract storage and transaction receipts; and scans `StoryVersionRegistered`, `ContributionRegistered`, and `ContributionDecided` events from the deployment block through a fixed verification block. It reconciles the discovered event history for the story with the exported bundle, so omitted onchain contributions or decisions are reported as incomplete. The bundle must still contain the offchain text needed to recompute hashes. A story with multiple versions remains partially verified when the export contains only one version snapshot. The event-history scanner and comparison tests pass CI; live Mainnet validation of this new scan remains pending.
+## Docs
 
-The verifier reports **PARTIALLY VERIFIED** when a local contribution has no verifiable registration transaction reference or when a local approve/reject decision has no verifiable onchain decision transaction. A bundle is not marked **VERIFIED** when its local decision outcome conflicts with the onchain evidence. The verifier is read-only and does not connect a wallet or submit transactions.
-The wallet flow also stores the operation identifiers before submission and persists each returned transaction hash immediately, before waiting for a receipt. If a receipt fails or the browser is interrupted, inspect the saved hash on Blockscout before retrying; the UI deliberately blocks blind duplicate submissions.
-
-An evidence bundle contains the offchain story and contribution text needed to recompute hashes. Treat the downloaded JSON as content that may need access controls. Onchain hashes and decisions do not establish legal ownership, copyright clearance, or enforceable consent.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Web product spec](docs/WEB_PRODUCT_SPEC.md)
+- [Stack decision](docs/STACK_DECISION.md)
+- [On-chain design](docs/ONCHAIN_PROOF_DESIGN.md) and [contract security notes](docs/CONTRACT_SECURITY_REVIEW.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Decision log](docs/DECISIONS.md)
+- [Competitors](docs/COMPETITIVE_LANDSCAPE.md)
+- [Plan for talking to creators](docs/CREATOR_VALIDATION.md)
+- [Demo notes](docs/DEMO_WALKTHROUGH.md), [demo scenario](docs/DEMO_SCENARIO.md), [evidence](docs/DEMO_AND_EVIDENCE.md)
+- [Sony incubation application](docs/SONY_APPLICATION_BRIEF.md)
 
 ## Soneium
 
-- Mainnet, chain ID `1868`, RPC `https://rpc.soneium.org/`, explorer `https://soneium.blockscout.com/`.
-- Minato testnet (chain ID `1946`) is optional for isolated testing.
-- Native gas token is ETH. FANOVA does not need its own token to pay gas.
+- Mainnet: chain ID 1868, RPC `https://rpc.soneium.org/`, explorer `https://soneium.blockscout.com/`
+- Minato testnet: chain ID 1946, optional
+- Gas is paid in ETH. FANOVA doesn't need its own token.
 
-## Truth labels
+## License
 
-Use `PLANNED`, `LOCAL`, `MAINNET`, and `INDEPENDENTLY VERIFIED` precisely. Do not call a feature live unless its transaction or behavior can be checked independently. A partial source match must not be described as full verification.
-
-## Multi-user product plan
-
-The multi-user web platform is implemented locally: public work discovery, creator profiles and Studio, contributor accounts and dashboards, Better Auth-backed accounts, PostgreSQL/Drizzle persistence, wallet linking/unlinking, and public provenance pages, including per-record proof details, are covered by isolated CI. The platform has **not** been deployed to production. Production hosting/database operations, verified sender domain and live email delivery, production-persisted anchor verification, a clean-browser journey against the deployed service, and independent outsider/security review remain open. See [Multi-user Web Product Specification](./docs/WEB_PRODUCT_SPEC.md), [Roadmap](./docs/ROADMAP.md), and the [current work checkpoint](./docs/WORK_CHECKPOINT_2026-11-23.md). Final demo recording is deferred until the outstanding acceptance gates pass.
-
+MIT, see [LICENSE](LICENSE).
